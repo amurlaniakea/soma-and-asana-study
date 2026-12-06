@@ -48,4 +48,9 @@ describe("soma-and-asana-study", () => {
     assert.match(readme, /10\.5281\/zenodo\.24895400/);
     assert.match(html, /10\.5281\/zenodo\.24895400/);
   });
+  it("incluye 52 posturas de Yoga y 52 posturas del Kama Sutra en index.html", () => {
+    assert.match(html, /YOGA_52\s*=\s*\[.*Hanumanasana/);
+    assert.match(html, /KAMA_52\s*=\s*\[.*Shanti-samadhi/);
+    assert.match(html, /id="catalog-104"/);
+  });
 });

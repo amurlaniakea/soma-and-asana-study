@@ -121,3 +121,6 @@ soma-and-asana-study/
 * **Estabilidad axial y core:** `real_posture_02.jpg`, `real_posture_04.jpg`, `real_posture_05.jpg` y `real_posture_06.jpg` documentan resistencia isométrica, extensión espinal y regulación respiratoria.
 ## Cita del Repositorio (DOI)
 * Sordo Martínez, P. (2026). *Soma & Asana Study* (v0.1.0). Zenodo. DOI: [10.5281/zenodo.24895400](https://doi.org/10.5281/zenodo.24895400)
+
+## Catálogo Ampliado: 52 Posturas de Yoga y 52 Posturas del Kama Sutra
+* Incluye 52 asanas principales de Yoga y 52 posturas somáticas/relacionales del Kama Sutra con selector ES/EN/FR y fotografía real en `assets/images/`.
