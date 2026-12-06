@@ -37,4 +37,8 @@ describe("soma-and-asana-study", () => {
     assert.match(readme, /10\.1016\/j\.mehy\.2006\.02\.042/);
     assert.match(readme, /10\.1080\/00926230903065955/);
   });
+  it("usa rutas locales assets/images en index.html sin depender de Unsplash", () => {
+    assert.doesNotMatch(html, /images\.unsplash\.com/);
+    assert.match(html, /image:\s*"assets\/images\/real_posture_01\.jpg"/);
+  });
 });
