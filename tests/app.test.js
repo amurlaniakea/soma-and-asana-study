@@ -79,4 +79,7 @@ describe("soma-and-asana-study", () => {
       assert.doesNotMatch(kSvg, /<(circle|ellipse)/);
     }
   });
+  it("render104 muestra fotografías reales en lugar de rayas SVG", () => {
+    assert.match(html, /real_posture_.*object-position/);
+  });
 });
