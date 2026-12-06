@@ -91,4 +91,7 @@ describe("soma-and-asana-study", () => {
     }
     assert.match(html, /%24\)\+1/);
   });
+  it("incluye la tarjeta de la cigüeña de París con ampliación en lightbox", () => {
+    assert.match(html, /id="ciguenaParisCard"/);
+  });
 });
