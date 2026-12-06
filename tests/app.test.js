@@ -63,4 +63,11 @@ describe("soma-and-asana-study", () => {
     assert.match(html, /id="asanaLightbox"/);
     assert.match(html, /function openLightbox/);
   });
+  it("incluye 52 diagramas de Yoga y 52 de Kama Sutra diferenciados", () => {
+    for (let i = 1; i <= 52; i++) {
+      const n = i < 10 ? `0${i}` : `${i}`;
+      assert.ok(fs.existsSync(`assets/images/posture_yoga_${n}.svg`));
+      assert.ok(fs.existsSync(`assets/images/posture_kama_${n}.svg`));
+    }
+  });
 });
