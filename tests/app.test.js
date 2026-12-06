@@ -30,4 +30,11 @@ describe("soma-and-asana-study", () => {
     }
     assert.match(readme, /Samprayogika/);
   });
+
+  it("incluye DOIs científicos verificables en README.md", () => {
+    assert.match(readme, /10\.1016\/j\.ctcp\.2016\.06\.005/);
+    assert.match(readme, /10\.1093\/rheumatology\/ket264/);
+    assert.match(readme, /10\.1016\/j\.mehy\.2006\.02\.042/);
+    assert.match(readme, /10\.1080\/00926230903065955/);
+  });
 });
