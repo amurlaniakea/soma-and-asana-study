@@ -2,9 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
   <rect width="320" height="200" rx="10" fill="#111622"/>
   <line x1="20" y1="172" x2="300" y2="172" stroke="#334155" stroke-width="1.5"/>
-  <circle cx="160" cy="110" r="36" fill="none" stroke="#10b981" stroke-width="2"/><line x1="160" y1="62" x2="160" y2="158" stroke="#d4a359" stroke-width="2.2"/>
-  <line x1="160" y1="110" x2="106" y2="155" stroke="#d4a359" stroke-width="3"/>
-  <circle cx="106" cy="155" r="5" fill="#10b981"/>
+  <path d="M90 165 L145 112 L195 112 L245 118" fill="none" stroke="#d4a359" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M145 112 L120 139 L165 168" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M185 115 L225 45" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="4 3"/>
   <text x="16" y="24" fill="#e2e8f0" font-family="sans-serif" font-size="11" font-weight="bold">#48 · YOGA</text>
   <text x="16" y="191" fill="#cbd5e1" font-family="sans-serif" font-size="10">Yoga Posture 48</text>
 </svg>

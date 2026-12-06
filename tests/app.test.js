@@ -70,4 +70,13 @@ describe("soma-and-asana-study", () => {
       assert.ok(fs.existsSync(`assets/images/posture_kama_${n}.svg`));
     }
   });
+  it("los diagramas SVG de posturas no usan círculos ni elipses", () => {
+    for (let i = 1; i <= 52; i++) {
+      const n = i < 10 ? `0${i}` : `${i}`;
+      const ySvg = fs.readFileSync(`assets/images/posture_yoga_${n}.svg`, "utf8");
+      const kSvg = fs.readFileSync(`assets/images/posture_kama_${n}.svg`, "utf8");
+      assert.doesNotMatch(ySvg, /<(circle|ellipse)/);
+      assert.doesNotMatch(kSvg, /<(circle|ellipse)/);
+    }
+  });
 });
