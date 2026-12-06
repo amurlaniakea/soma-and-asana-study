@@ -82,4 +82,13 @@ describe("soma-and-asana-study", () => {
   it("render104 muestra fotografías reales en lugar de rayas SVG", () => {
     assert.match(html, /real_posture_.*object-position/);
   });
+  it("incluye las 24 fotografías reales (real_posture_01 a real_posture_24)", () => {
+    for (let i = 1; i <= 24; i++) {
+      const n = i < 10 ? `0${i}` : `${i}`;
+      const p = `assets/images/real_posture_${n}.jpg`;
+      assert.ok(fs.existsSync(p), `Falta ${p}`);
+      assert.ok(fs.statSync(p).size > 5000, `${p} demasiado pequeño`);
+    }
+    assert.match(html, /%24\)\+1/);
+  });
 });
