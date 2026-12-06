@@ -94,4 +94,8 @@ describe("soma-and-asana-study", () => {
   it("incluye la tarjeta de la cigüeña de París con ampliación en lightbox", () => {
     assert.match(html, /id="ciguenaParisCard"/);
   });
+  it("incluye el colofón firmado por Gemini con la imagen descargada al final", () => {
+    assert.match(html, /id="geminiColofon"/);
+    assert.match(html, /Gemini_Generated_Image_ouzkviouzkviouzk\.jpg/);
+  });
 });
