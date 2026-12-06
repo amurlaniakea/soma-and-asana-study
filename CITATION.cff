@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+cff-version: 1.2.0
+message: "If you use this academic repository or educational web app, please cite it as below."
+title: "Soma & Asana Study: Anatomy, History, and Biomechanics of Yoga and the Kama Sutra"
+version: v0.1.0
+doi: 10.5281/zenodo.24895400
+url: "https://amurlaniakea.github.io/soma-and-asana-study/"
+repository-code: "https://github.com/amurlaniakea/soma-and-asana-study"
+license: AGPL-3.0-or-later
+authors:
+  - given-names: Pedro
+    family-names: Sordo Martínez
+    email: amurlaniakea@gmail.com
+    alias: amurlaniakea

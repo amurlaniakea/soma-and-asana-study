@@ -119,3 +119,5 @@ soma-and-asana-study/
 ## Kama Sutra, Samprayogika y Control Somático
 * **Movilidad pélvica y cadera:** `real_posture_01.jpg` y `real_posture_03.jpg` ilustran apertura coxofemoral y control pélvico sin cizallamiento lumbar.
 * **Estabilidad axial y core:** `real_posture_02.jpg`, `real_posture_04.jpg`, `real_posture_05.jpg` y `real_posture_06.jpg` documentan resistencia isométrica, extensión espinal y regulación respiratoria.
+## Cita del Repositorio (DOI)
+* Sordo Martínez, P. (2026). *Soma & Asana Study* (v0.1.0). Zenodo. DOI: [10.5281/zenodo.24895400](https://doi.org/10.5281/zenodo.24895400)
