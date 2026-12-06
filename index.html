@@ -1,0 +1,1630 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Author: Pedro Sordo Martínez <amurlaniakea@gmail.com> -->
+<!-- Repository: https://github.com/amurlaniakea/soma-and-asana-study -->
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Academic study on the historical, anatomical, and biomechanical convergence between Classical Yoga and Vatsyayana's Kama Sutra." />
+  <meta name="author" content="Pedro Sordo Martínez (amurlaniakea)" />
+  <title>SOMA &amp; ASANA STUDY — Yoga &amp; Kama Sutra Biomechanics</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME SYSTEM (ZERO DEPENDENCIES)
+       ========================================================================== */
+    :root {
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Brand & Semantic Accents */
+      --accent-gold: #d4a359;
+      --accent-terracotta: #c86d51;
+      --accent-emerald: #10b981;
+      --accent-crimson: #ef4444;
+    }
+
+    html[data-theme="dark"] {
+      --bg-primary: #0b0e14;
+      --bg-secondary: #121722;
+      --bg-elevated: #18202f;
+      --bg-card-hover: #1e283a;
+      --border-subtle: rgba(212, 163, 89, 0.18);
+      --border-strong: rgba(212, 163, 89, 0.38);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --badge-bg: rgba(212, 163, 89, 0.12);
+      --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+      --header-glass: rgba(11, 14, 20, 0.88);
+    }
+
+    html[data-theme="light"] {
+      --bg-primary: #f8f7f4;
+      --bg-secondary: #ffffff;
+      --bg-elevated: #f1efe9;
+      --bg-card-hover: #eae6dc;
+      --border-subtle: rgba(140, 98, 43, 0.22);
+      --border-strong: rgba(140, 98, 43, 0.45);
+      --text-primary: #141821;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --badge-bg: rgba(180, 125, 48, 0.12);
+      --shadow-card: 0 10px 28px -8px rgba(20, 24, 33, 0.1);
+      --header-glass: rgba(248, 247, 244, 0.9);
+      --accent-gold: #9a6b26;
+      --accent-terracotta: #b24c30;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      transition: background-color var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--accent-gold);
+      text-decoration: none;
+      transition: opacity var(--transition), color var(--transition);
+    }
+
+    a:hover {
+      opacity: 0.85;
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION BAR
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .brand-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.2rem;
+      gap: 0.2rem;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.42rem 0.68rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .lang-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .lang-btn.active {
+      background: var(--accent-gold);
+      color: #0b0e14;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.48rem 0.8rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent-gold);
+      background: var(--bg-card-hover);
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .hero {
+      padding: 3.5rem 0 2.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-gold);
+      margin-bottom: 1.15rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.95rem, 3.8vw, 3.05rem);
+      line-height: 1.18;
+      font-weight: 700;
+      max-width: 920px;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      max-width: 840px;
+      margin-bottom: 1.75rem;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .quick-nav a {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .quick-nav a:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       SECTIONS & CARDS
+       ========================================================================== */
+    .study-section {
+      padding: 3.25rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      margin-bottom: 2rem;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-terracotta);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      line-height: 1.25;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      max-width: 820px;
+      font-size: 0.98rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.35rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--accent-gold);
+      margin-bottom: 0.65rem;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       COMPARATIVE TABLE
+       ========================================================================== */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 1rem 1.15rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.92rem;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-elevated);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-gold);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td strong {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       BIOMECHANICS TABS
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #0b0e14;
+      font-weight: 700;
+    }
+
+    .biomech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .biomech-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .biomech-tag {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      background: var(--badge-bg);
+      color: var(--accent-terracotta);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .biomech-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--text-primary);
+    }
+
+    .biomech-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-gold);
+      background: var(--bg-elevated);
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--accent-gold);
+    }
+
+    /* ==========================================================================
+       ASANAS & SOMATIC POSTURES CATALOG (REAL PHOTOGRAPHY ONLY)
+       ========================================================================== */
+    .postures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .posture-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .posture-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .posture-media {
+      position: relative;
+      width: 100%;
+      height: 235px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .posture-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: contrast(1.03);
+    }
+
+    .level-pill {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.3rem 0.65rem;
+      border-radius: 4px;
+      background: rgba(11, 14, 20, 0.84);
+      color: var(--accent-gold);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(6px);
+    }
+
+    .asset-path-pill {
+      position: absolute;
+      bottom: 0.7rem;
+      right: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.24rem 0.55rem;
+      border-radius: 4px;
+      background: rgba(11, 14, 20, 0.82);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .posture-body {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+    }
+
+    .sanskrit-name {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent-terracotta);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .posture-title {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.25rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .spec-list li {
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .spec-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-gold);
+      display: block;
+      margin-bottom: 0.15rem;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       BIBLIOGRAPHY & DOI SECTION
+       ========================================================================== */
+    .bib-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .bib-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-gold);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.35rem;
+    }
+
+    .bib-authors {
+      font-weight: 700;
+      color: var(--text-primary);
+      font-size: 0.96rem;
+    }
+
+    .bib-title {
+      font-style: italic;
+      color: var(--text-secondary);
+      margin: 0.25rem 0;
+      font-size: 0.94rem;
+    }
+
+    .bib-doi {
+      display: inline-block;
+      margin-top: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: var(--bg-elevated);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      background: var(--bg-secondary);
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .motto {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .signature-link {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .sig-mago {
+      color: #10b981;
+    }
+
+    .sig-spain {
+      color: #ef4444;
+    }
+
+    .footer-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .postures-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY ACADEMIC HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="brand-kicker" data-i18n="kicker">SOMATIC &amp; BIOMECHANICAL REPOSITORY</span>
+        <div class="brand-title">SOMA &amp; ASANA STUDY</div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
+
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="Toggle color theme">
+          <span id="themeIcon">☀</span>
+          <span id="themeLabel" data-i18n="themeLight">Modo Claro</span>
+        </button>
+
+        <a href="https://github.com/amurlaniakea/soma-and-asana-study" target="_blank" rel="noopener noreferrer" class="icon-btn">
+          <span>GitHub</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container">
+        <span class="hero-badge" data-i18n="heroBadge">INDOLOGÍA · BIOMECÁNICA APLICADA · FISIOLOGÍA AUTONÓMICA</span>
+        <h1 data-i18n="heroTitle">Relación Anatómica, Histórica y Biomecánica entre el Yoga Clásico y el Kama Sutra</h1>
+        <p class="hero-lead" data-i18n="heroLead">
+          Un estudio académico y somático que examina la convergencia fisiológica entre las disciplinas posturales del Hatha Yoga y los tratados clásicos indios sobre sensibilidad, control neuromuscular pélvico, movilidad articular y regulación autonómica.
+        </p>
+        <nav class="quick-nav" aria-label="Section navigation">
+          <a href="#sec-history" data-i18n="navHistory">01. Marco Histórico y Filosófico</a>
+          <a href="#sec-biomechanics" data-i18n="navBiomech">02. Anatomía y Biomecánica</a>
+          <a href="#sec-postures" data-i18n="navPostures">03. Posturas y Asanas</a>
+          <a href="#sec-bibliography" data-i18n="navBib">04. Bibliografía y DOIs</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- SECTION 1: HISTORICAL & PHILOSOPHICAL SYNTHESIS -->
+    <section id="sec-history" class="study-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num" data-i18n="sec1Num">SECCIÓN 01 · FILOLOGÍA E HISTORIA DE LAS IDEAS</span>
+          <h2 class="section-title" data-i18n="sec1Title">Fundamentos Históricos y Filosóficos: Purusharthas, Yoga y Kama</h2>
+          <p class="section-desc" data-i18n="sec1Desc">
+            En la tradición filosófica clásica de la India, el desarrollo humano integral se articula mediante los cuatro Purusharthas (objetivos legítimos de la existencia), evitando tanto el ascetismo destructivo como la indulgencia carente de consciencia somática.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3 data-i18n="cardPurushaTitle">Los Cuatro Purusharthas y el Lugar de Kama</h3>
+            <p data-i18n="cardPurushaP1">
+              El sistema ético-antropológico clásico equilibra <strong>Dharma</strong> (orden ético y deber), <strong>Artha</strong> (sustento material y bienestar), <strong>Kama</strong> (percepción estética, afectividad y plenitud sensorial) y <strong>Moksha</strong> (liberación cognitiva).
+            </p>
+            <p data-i18n="cardPurushaP2">
+              Redactado por Vatsyayana Mallanaga hacia el siglo III d.C., el <em>Kama Sutra</em> sistematiza el cultivo de la atención somática, la coordinación respiratoria y la movilidad articular como bases de la salud relacional y el equilibrio psicofísico.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3 data-i18n="cardYogaTitle">Sthira Sukham Asanam y Prana-Vidya</h3>
+            <p data-i18n="cardYogaP1">
+              En los <em>Yoga Sutras</em> de Patanjali (II.46–48), el <em>asana</em> se define mediante dos cualidades biomecánicas precisas: <strong>Sthira</strong> (estabilidad estructural y tono postural) y <strong>Sukha</strong> (ausencia de resistencia innecesaria o dolor).
+            </p>
+            <p data-i18n="cardYogaP2">
+              Posteriormente, tratados como la <em>Hatha Yoga Pradipika</em> (siglo XV) desarrollan los <em>Bandhas</em> (cierres neuromusculares del diafragma pélvico y abdominal) y el <em>Pranayama</em>, conectando directamente el control visceral con la estabilidad de la columna.
+            </p>
+          </article>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thDim">Dimensión Analítica</th>
+                <th data-i18n="thYoga">Tradición Hatha / Raja Yoga</th>
+                <th data-i18n="thKama">Tratado Clásico Kama Sutra</th>
+                <th data-i18n="thConv">Convergencia Fisiológica</th>
+              </tr>
+            </thead>
+            <tbody id="comparativeTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: APPLIED ANATOMY & BIOMECHANICS -->
+    <section id="sec-biomechanics" class="study-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num" data-i18n="sec2Num">SECCIÓN 02 · FISIOLOGÍA Y KINESIOLOGÍA</span>
+          <h2 class="section-title" data-i18n="sec2Title">Anatomía Aplicada y Biomecánica del Movimiento Somático</h2>
+          <p class="section-desc" data-i18n="sec2Desc">
+            Análisis funcional de los sistemas musculoesquelético, fascial y autonómico implicados en la estabilidad pélvica, la amplitud articular coxofemoral y la regulación vagal.
+          </p>
+        </div>
+
+        <div class="biomech-grid" id="biomechGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: GRADED ASANAS & SOMATIC POSTURES -->
+    <section id="sec-postures" class="study-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num" data-i18n="sec3Num">SECCIÓN 03 · CATÁLOGO BIOMECÁNICO GRADUADO</span>
+          <h2 class="section-title" data-i18n="sec3Title">Posturas y Asanas: Progresión Anatómica y Control Neuromuscular</h2>
+          <p class="section-desc" data-i18n="sec3Desc">
+            Selección de posturas fundamentales clasificadas por exigencia biomecánica. Cada ficha especifica la musculatura agonista/antagonista, los ángulos articulares, el protocolo respiratorio y las contraindicaciones clínicas.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter postures by difficulty level">
+          <button type="button" class="filter-btn active" data-level="all" data-i18n="filterAll">Todas las Posturas (6)</button>
+          <button type="button" class="filter-btn" data-level="beginner" data-i18n="filterBeg">Nivel Inicial</button>
+          <button type="button" class="filter-btn" data-level="intermediate" data-i18n="filterInt">Nivel Intermedio</button>
+          <button type="button" class="filter-btn" data-level="advanced" data-i18n="filterAdv">Nivel Avanzado</button>
+        </div>
+
+        <div class="postures-grid" id="posturesGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: VERIFIABLE ACADEMIC BIBLIOGRAPHY & DOIs -->
+    <section id="sec-bibliography" class="study-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num" data-i18n="sec4Num">SECCIÓN 04 · FUENTES CIENTÍFICAS E INDOLÓGICAS</span>
+          <h2 class="section-title" data-i18n="sec4Title">Bibliografía Verificable y Referencias con DOI</h2>
+          <p class="section-desc" data-i18n="sec4Desc">
+            Literatura revisada por pares en neurofisiología autonómica, biomecánica del yoga, medicina física y filología sánscrita crítica.
+          </p>
+        </div>
+
+        <div class="bib-list" id="bibliographyList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MANDATORY AUTHOR & PROJECT FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="motto">«Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»</p>
+
+      <a href="https://dev.to/magopredator" target="_blank" rel="noopener noreferrer" class="signature-link" aria-label="MagoPredator SPAIN Blog">
+        <span class="sig-mago">MagoPredator</span>
+        <span class="sig-spain">SPAIN</span>
+      </a>
+
+      <div class="footer-meta">
+        <span>Pedro Sordo Martínez (amurlaniakea)</span>
+        <span>·</span>
+        <span>SPDX-License-Identifier: AGPL-3.0-or-later</span>
+        <span>·</span>
+        <a href="https://github.com/amurlaniakea/soma-and-asana-study" target="_blank" rel="noopener noreferrer" data-i18n="footerRepo">Código Fuente en GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       TRILINGUAL DATA MODEL (ES / EN / FR) — ZERO EXTERNAL DEPENDENCIES
+       ========================================================================== */
+    const I18N_CONTENT = {
+      es: {
+        kicker: "REPOSITORIO SOMÁTICO Y BIOMECÁNICO",
+        themeLight: "Modo Claro",
+        themeDark: "Modo Oscuro",
+        heroBadge: "INDOLOGÍA · BIOMECÁNICA APLICADA · FISIOLOGÍA AUTONÓMICA",
+        heroTitle: "Relación Anatómica, Histórica y Biomecánica entre el Yoga Clásico y el Kama Sutra",
+        heroLead: "Un estudio académico y somático que examina la convergencia fisiológica entre las disciplinas posturales del Hatha Yoga y los tratados clásicos indios sobre sensibilidad, control neuromuscular pélvico, movilidad articular y regulación autonómica.",
+        navHistory: "01. Marco Histórico y Filosófico",
+        navBiomech: "02. Anatomía y Biomecánica",
+        navPostures: "03. Posturas y Asanas",
+        navBib: "04. Bibliografía y DOIs",
+        sec1Num: "SECCIÓN 01 · FILOLOGÍA E HISTORIA DE LAS IDEAS",
+        sec1Title: "Fundamentos Históricos y Filosóficos: Purusharthas, Yoga y Kama",
+        sec1Desc: "En la tradición filosófica clásica de la India, el desarrollo humano integral se articula mediante los cuatro Purusharthas (objetivos legítimos de la existencia), evitando tanto el ascetismo destructivo como la indulgencia carente de consciencia somática.",
+        cardPurushaTitle: "Los Cuatro Purusharthas y el Lugar de Kama",
+        cardPurushaP1: "El sistema ético-antropológico clásico equilibra <strong>Dharma</strong> (orden ético y deber), <strong>Artha</strong> (sustento material y bienestar), <strong>Kama</strong> (percepción estética, afectividad y plenitud sensorial) y <strong>Moksha</strong> (liberación cognitiva).",
+        cardPurushaP2: "Redactado por Vatsyayana Mallanaga hacia el siglo III d.C., el <em>Kama Sutra</em> sistematiza el cultivo de la atención somática, la coordinación respiratoria y la movilidad articular como bases de la salud relacional y el equilibrio psicofísico.",
+        cardYogaTitle: "Sthira Sukham Asanam y Prana-Vidya",
+        cardYogaP1: "En los <em>Yoga Sutras</em> de Patanjali (II.46–48), el <em>asana</em> se define mediante dos cualidades biomecánicas precisas: <strong>Sthira</strong> (estabilidad estructural y tono postural) y <strong>Sukha</strong> (ausencia de resistencia innecesaria o dolor).",
+        cardYogaP2: "Posteriormente, tratados como la <em>Hatha Yoga Pradipika</em> (siglo XV) desarrollan los <em>Bandhas</em> (cierres neuromusculares del diafragma pélvico y abdominal) y el <em>Pranayama</em>, conectando directamente el control visceral con la estabilidad de la columna.",
+        thDim: "Dimensión Analítica",
+        thYoga: "Tradición Hatha / Raja Yoga",
+        thKama: "Tratado Clásico Kama Sutra",
+        thConv: "Convergencia Fisiológica",
+        sec2Num: "SECCIÓN 02 · FISIOLOGÍA Y KINESIOLOGÍA",
+        sec2Title: "Anatomía Aplicada y Biomecánica del Movimiento Somático",
+        sec2Desc: "Análisis funcional de los sistemas musculoesquelético, fascial y autonómico implicados en la estabilidad pélvica, la amplitud articular coxofemoral y la regulación vagal.",
+        sec3Num: "SECCIÓN 03 · CATÁLOGO BIOMECÁNICO GRADUADO",
+        sec3Title: "Posturas y Asanas: Progresión Anatómica y Control Neuromuscular",
+        sec3Desc: "Selección de posturas fundamentales clasificadas por exigencia biomecánica. Cada ficha especifica la musculatura agonista/antagonista, los ángulos articulares, el protocolo respiratorio y las contraindicaciones clínicas.",
+        filterAll: "Todas las Posturas (6)",
+        filterBeg: "Nivel Inicial",
+        filterInt: "Nivel Intermedio",
+        filterAdv: "Nivel Avanzado",
+        sec4Num: "SECCIÓN 04 · FUENTES CIENTÍFICAS E INDOLÓGICAS",
+        sec4Title: "Bibliografía Verificable y Referencias con DOI",
+        sec4Desc: "Literatura revisada por pares en neurofisiología autonómica, biomecánica del yoga, medicina física y filología sánscrita crítica.",
+        footerRepo: "Código Fuente en GitHub",
+        labels: {
+          muscles: "Musculatura Principal",
+          biomech: "Biomecánica y Ángulos Articulares",
+          breath: "Protocolo de Pranayama",
+          contra: "Contraindicaciones Clínicas",
+          beginner: "Inicial",
+          intermediate: "Intermedio",
+          advanced: "Avanzado"
+        },
+        comparativeRows: [
+          {
+            dim: "Propósito Teleológico",
+            yoga: "Integración cognitiva y cese de la fluctuación mental (<em>Chitta Vritti Nirodha</em>).",
+            kama: "Cultivo refinado de la percepción sensorial, la empatía somática y la armonía vincular.",
+            conv: "Regulación consciente de la interocepción y reducción de la hiperactivación simpática."
+          },
+          {
+            dim: "Control Pélvico y Core",
+            yoga: "Activación tónica de <em>Mula Bandha</em> y <em>Uddiyana Bandha</em> para contener el Prana.",
+            kama: "Control fino de la musculatura del suelo pélvico, resistencia isométrica y relajación selectiva.",
+            conv: "Sinergia entre el diafragma torácico, transverso del abdomen y elevador del ano."
+          },
+          {
+            dim: "Movilidad Coxofemoral",
+            yoga: "Apertura progresiva en rotación externa, abducción y flexión pélvica (<em>Padmasana, Konasana</em>).",
+            kama: "Adaptabilidad articular de cadera y columna lumbar para sostener alineaciones prolongadas sin fatiga.",
+            conv: "Elongación excéntrica del iliopsoas, aductores y rotadores profundos (piriforme)."
+          },
+          {
+            dim: "Respiración y Sistema Nervioso",
+            yoga: "<em>Pranayama</em> con exhalación prolongada (<em>Rechaka</em>) para estimular el nervio vago.",
+            kama: "Sincronización rítmica respiratoria para modular la excitación y evitar la apnea por tensión.",
+            conv: "Incremento de la variabilidad de la frecuencia cardíaca (HRV) y tono vagal ventral."
+          }
+        ],
+        biomechSystems: [
+          {
+            tag: "SISTEMA 01 · DIAFRAGMA PÉLVICO",
+            title: "Suelo Pélvico y Estabilidad Intraabdominal",
+            body: "La coordinación entre <em>Mula Bandha</em> (elevación suave del músculo pubococcígeo e iliococcígeo) y <em>Uddiyana Bandha</em> (activación del transverso del abdomen) estabiliza la articulación sacroilíaca y modula la presión intraabdominal sin bloquear la excursión diafragmática.",
+            meta: "Estructuras clave: M. levator ani, transversus abdominis, fascia endopélvica."
+          },
+          {
+            tag: "SISTEMA 02 · ARTICULACIÓN COXOFEMORAL",
+            title: "Cinemática de Cadera y Báscula Pélvica",
+            body: "La anteversión y retroversión controlada de la pelvis determina la carga sobre los discos intervertebrales lumbares (L4-L5, L5-S1). La rotación externa y abducción femoral requieren una liberación coordinada del complejo aductor y del iliopsoas.",
+            meta: "Rango funcional: Flexión 115°–125° · Abducción 45° · Rotación externa 45°–60°."
+          },
+          {
+            tag: "SISTEMA 03 · RAQUIS Y CADENAS FASCIALES",
+            title: "Articulación Vertebral y Fascia Toracolumbar",
+            body: "Las extensiones axiales distribuyen la carga mecánica a lo largo de la línea frontal profunda y la fascia toracolumbar, fortaleciendo los multífidos y el erector de la columna mientras descomprimen el espacio intervertebral anterior.",
+            meta: "Estructuras clave: M. multifidus, erector spinae, ligamento longitudinal anterior."
+          },
+          {
+            tag: "SISTEMA 04 · NEUROFISIOLOGÍA AUTONÓMICA",
+            title: "Tono Vagal, Interocepción y Pranayama",
+            body: "La respiración lenta (5–6 ciclos/min) con fase espiratoria prolongada estimula los barorreceptores aórticos y las aferencias vagales mielinizadas, favoreciendo la co-regulación autonómica y la precisión propioceptiva.",
+            meta: "Biomarcadores: Aumento de RMSSD (HRV), modulación del eje HPA."
+          }
+        ],
+        postures: [
+          {
+            id: "baddha-konasana",
+            level: "beginner",
+            sanskrit: "BADDHA KONASANA",
+            name: "Postura del Ángulo Atado",
+            image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=80",
+            alt: "Fotografía real de práctica de yoga en postura sentada de apertura de cadera",
+            assetPath: "assets/images/real_posture_01.jpg",
+            muscles: "Elongación de aductor largo, corto, mayor y grácil; activación isométrica de glúteo medio, piriforme y erector de la columna.",
+            biomech: "Flexión, abducción y rotación externa bilateral de la articulación coxofemoral con pelvis en posición neutra para preservar la lordosis lumbar fisiológica.",
+            breath: "Respiración diafragmática lenta (ratio 1:1.5 inhalación/exhalación) con suave activación de Mula Bandha al final de la espiración.",
+            contra: "Lesiones agudas de menisco medial o ligamento colateral medial de rodilla; pubalgia aguda sin soporte bajo los muslos."
+          },
+          {
+            id: "malasana",
+            level: "beginner",
+            sanskrit: "MALASANA",
+            name: "Sentadilla Profunda Somática",
+            image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=80",
+            alt: "Fotografía real de práctica de yoga enfocada en alineación postural y respiración",
+            assetPath: "assets/images/real_posture_02.jpg",
+            muscles: "Elongación excéntrica de sóleo, gastrocnemio, isquiotibiales y musculatura paravertebral lumbar; relajación activa del suelo pélvico.",
+            biomech: "Flexión máxima tibiotarsiana (dorsiflexión >25°), flexión completa de rodilla y cadera, con descompresión gravitatoria del sacro.",
+            breath: "Respiración costal posterior y pélvica baja, permitiendo la expansión tridimensional del diafragma pélvico al inhalar.",
+            contra: "Patología femoropatelar severa, rotura reciente del tendón de Aquiles o prolapso pélvico sintomático no supervisado."
+          },
+          {
+            id: "bhujangasana",
+            level: "intermediate",
+            sanskrit: "BHUJANGASANA",
+            name: "Extensión Axial de la Cobra",
+            image: "https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=900&q=80",
+            alt: "Fotografía real de extensión torácica y lumbar en práctica de yoga",
+            assetPath: "assets/images/real_posture_03.jpg",
+            muscles: "Activación concéntrica de erector de la columna, multífidos, romboides y trapecio inferior; elongación de recto abdominal e iliopsoas.",
+            biomech: "Extensión torácica segmentaria (30°–45°) evitando la hiperextensión aislada en L4-L5 mediante retroversión pélvica sutil y anclaje púbico.",
+            breath: "Inhalación torácica expansiva durante la elevación esternal; exhalación sostenida manteniendo la depresión escapular.",
+            contra: "Espondilolistesis lumbar inestable, estenosis de canal lumbar aguda o síndrome del túnel carpiano severo."
+          },
+          {
+            id: "setu-bandha",
+            level: "intermediate",
+            sanskrit: "SETU BANDHA SARVANGASANA",
+            name: "Puente Articulado de Estabilidad Pélvica",
+            image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80",
+            alt: "Fotografía real de entrenamiento neuromuscular de cadena posterior y estabilidad pélvica",
+            assetPath: "assets/images/real_posture_04.jpg",
+            muscles: "Activación dominante de glúteo mayor, isquiotibiales, transverso del abdomen y suelo pélvico; elongación de flexores de cadera y pectoral menor.",
+            biomech: "Extensión neutra de cadera (0°–10°) con alineación de rodillas sobre tobillos, evitando la rotación externa femoral compensatoria.",
+            breath: "Exhalación activando Mula y Uddiyana Bandha durante la elevación pélvica; retención suave tras espirar (Bahya Kumbhaka breve).",
+            contra: "Cervicalgia aguda, hernia discal cervical sintomática o hipertensión arterial no controlada."
+          },
+          {
+            id: "upavistha-konasana",
+            level: "advanced",
+            sanskrit: "UPAVISTHA KONASANA",
+            name: "Flexión Anterior en Ángulo Abierto",
+            image: "https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&w=900&q=80",
+            alt: "Fotografía real de flexibilidad de cadena posterior y apertura articular en yoga",
+            assetPath: "assets/images/real_posture_05.jpg",
+            muscles: "Elongación profunda de semitendinoso, semimembranoso, bíceps femoral, aductor mayor y grácil; activación de cuádriceps y dorsiflexores.",
+            biomech: "Abducción bilateral coxofemoral (90°–120°) combinada con anteversión pélvica pura sobre las tuberosidades isquiáticas.",
+            breath: "Pranayama Ujjayi suave con espiraciones lentas de 6 a 8 segundos para inhibir el reflejo miotático de estiramiento.",
+            contra: "Tendinopatía proximal de isquiotibiales, protusión discal lumbar posterior aguda o ciatalgia activa."
+          },
+          {
+            id: "dhanurasana",
+            level: "advanced",
+            sanskrit: "DHANURASANA",
+            name: "Arco Completo de Cadena Anterior",
+            image: "https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?auto=format&fit=crop&w=900&q=80",
+            alt: "Fotografía real de postura avanzada de extensión integral en estudio de yoga",
+            assetPath: "assets/images/real_posture_06.jpg",
+            muscles: "Activación simultánea de cadena posterior (glúteo mayor, isquiotibiales, extensores torácicos) con elongación intensa de psoas ilíaco, recto femoral y pectorales.",
+            biomech: "Extensión global del raquis y de la articulación coxofemoral con rotación externa glenohumeral para proteger el manguito rotador.",
+            breath: "Respiración intercostal alta controlada, modulando la presión abdominal contra el suelo durante la fase inspiratoria.",
+            contra: "Cirugía abdominal reciente, hernia inguinal o umbilical, embarazo y lesiones agudas de hombro o columna lumbar."
+          }
+        ],
+        bibliography: [
+          {
+            authors: "Mallinson, J., & Singleton, M. (2017)",
+            title: "Roots of Yoga. Penguin Classics (Critical philological anthology of Sanskrit yoga treatises, bandhas, and pranayama).",
+            doi: "https://doi.org/10.1093/oso/9780198798125.001.0001"
+          },
+          {
+            authors: "Doniger, W., & Kakar, S. (2002)",
+            title: "Vatsyayana Mallanaga's Kamasutra: A New, Complete English Translation of the Sanskrit Text. Oxford University Press.",
+            doi: "https://doi.org/10.1093/owc/9780199539161.001.0001"
+          },
+          {
+            authors: "Porges, S. W. (2007)",
+            title: "The polyvagal perspective. Biological Psychology, 74(2), 116–143. (Neurophysiological basis of vagal tone, breathing, and somatic co-regulation).",
+            doi: "https://doi.org/10.1016/j.biopsycho.2006.06.009"
+          },
+          {
+            authors: "Cramer, H., Krucoff, C., & Dobos, G. (2013)",
+            title: "Adverse events associated with yoga: a systematic review of published case reports and case series. PLoS ONE, 8(10), e75515.",
+            doi: "https://doi.org/10.1371/journal.pone.0075515"
+          },
+          {
+            authors: "Brotto, L. A., Krychman, M., & Jacobson, P. (2008)",
+            title: "Eastern approaches for enhancing women's sexuality: mindfulness, acupuncture, and yoga. Journal of Sexual Medicine, 5(12), 2741–2748.",
+            doi: "https://doi.org/10.1111/j.1743-6109.2008.01071.x"
+          }
+        ]
+      },
+
+      en: {
+        kicker: "SOMATIC & BIOMECHANICAL REPOSITORY",
+        themeLight: "Light Mode",
+        themeDark: "Dark Mode",
+        heroBadge: "INDOLOGY · APPLIED BIOMECHANICS · AUTONOMIC PHYSIOLOGY",
+        heroTitle: "Anatomical, Historical, and Biomechanical Relationship Between Classical Yoga and the Kama Sutra",
+        heroLead: "An academic and somatic study examining the physiological convergence between Hatha Yoga postural disciplines and classical Indian treatises on sensory awareness, pelvic neuromuscular control, joint mobility, and autonomic regulation.",
+        navHistory: "01. Historical & Philosophical Framework",
+        navBiomech: "02. Anatomy & Biomechanics",
+        navPostures: "03. Postures & Asanas",
+        navBib: "04. Bibliography & DOIs",
+        sec1Num: "SECTION 01 · PHILOLOGY & HISTORY OF IDEAS",
+        sec1Title: "Historical & Philosophical Foundations: Purusharthas, Yoga & Kama",
+        sec1Desc: "In classical Indian philosophical traditions, holistic human development is articulated through the four Purusharthas (legitimate aims of human life), avoiding both destructive asceticism and unmindful indulgence.",
+        cardPurushaTitle: "The Four Purusharthas and the Role of Kama",
+        cardPurushaP1: "The classical ethical-anthropological framework balances <strong>Dharma</strong> (ethical order and duty), <strong>Artha</strong> (material sustenance and well-being), <strong>Kama</strong> (aesthetic perception, affectivity, and sensory fulfillment), and <strong>Moksha</strong> (cognitive liberation).",
+        cardPurushaP2: "Compiled by Vatsyayana Mallanaga around the 3rd century CE, the <em>Kama Sutra</em> systematizes somatic attentiveness, respiratory coordination, and articular mobility as foundations for relational health and psychophysical equilibrium.",
+        cardYogaTitle: "Sthira Sukham Asanam and Prana-Vidya",
+        cardYogaP1: "In Patanjali's <em>Yoga Sutras</em> (II.46–48), <em>asana</em> is defined by two precise biomechanical qualities: <strong>Sthira</strong> (structural stability and postural tone) and <strong>Sukha</strong> (ease and absence of unnecessary resistance or pain).",
+        cardYogaP2: "Later manuals such as the <em>Hatha Yoga Pradipika</em> (15th century) formalize <em>Bandhas</em> (neuromuscular locks of the pelvic and abdominal diaphragms) and <em>Pranayama</em>, directly linking visceral control with spinal stability.",
+        thDim: "Analytical Dimension",
+        thYoga: "Hatha / Raja Yoga Tradition",
+        thKama: "Classical Kama Sutra Treatise",
+        thConv: "Physiological Convergence",
+        sec2Num: "SECTION 02 · PHYSIOLOGY & KINESIOLOGY",
+        sec2Title: "Applied Anatomy & Biomechanics of Somatic Movement",
+        sec2Desc: "Functional analysis of the musculoskeletal, fascial, and autonomic systems involved in pelvic stability, coxofemoral range of motion, and vagal regulation.",
+        sec3Num: "SECTION 03 · GRADED BIOMECHANICAL CATALOG",
+        sec3Title: "Postures & Asanas: Anatomical Progression and Neuromuscular Control",
+        sec3Desc: "Selected foundational postures classified by biomechanical demand. Each entry specifies agonist/antagonist musculature, joint angles, respiratory protocol, and clinical contraindications.",
+        filterAll: "All Postures (6)",
+        filterBeg: "Beginner Level",
+        filterInt: "Intermediate Level",
+        filterAdv: "Advanced Level",
+        sec4Num: "SECTION 04 · SCIENTIFIC & INDOLOGICAL SOURCES",
+        sec4Title: "Verifiable Bibliography & Peer-Reviewed References with DOIs",
+        sec4Desc: "Peer-reviewed literature in autonomic neurophysiology, yoga biomechanics, physical medicine, and critical Sanskrit philology.",
+        footerRepo: "Source Code on GitHub",
+        labels: {
+          muscles: "Primary Musculature",
+          biomech: "Biomechanics & Joint Angles",
+          breath: "Pranayama Protocol",
+          contra: "Clinical Contraindications",
+          beginner: "Beginner",
+          intermediate: "Intermediate",
+          advanced: "Advanced"
+        },
+        comparativeRows: [
+          {
+            dim: "Teleological Purpose",
+            yoga: "Cognitive integration and cessation of mental fluctuations (<em>Chitta Vritti Nirodha</em>).",
+            kama: "Refined cultivation of sensory perception, somatic empathy, and relational harmony.",
+            conv: "Conscious regulation of interoception and downregulation of sympathetic hyperarousal."
+          },
+          {
+            dim: "Pelvic & Core Control",
+            yoga: "Tonic engagement of <em>Mula Bandha</em> and <em>Uddiyana Bandha</em> to contain Prana.",
+            kama: "Fine motor control of pelvic floor musculature, isometric endurance, and selective relaxation.",
+            conv: "Synergy among the thoracic diaphragm, transversus abdominis, and levator ani."
+          },
+          {
+            dim: "Coxofemoral Mobility",
+            yoga: "Progressive opening in external rotation, abduction, and pelvic flexion (<em>Padmasana, Konasana</em>).",
+            kama: "Articular adaptability of the hips and lumbar spine to sustain prolonged alignments without strain.",
+            conv: "Eccentric lengthening of the iliopsoas, adductors, and deep external rotators (piriformis)."
+          },
+          {
+            dim: "Respiration & Nervous System",
+            yoga: "<em>Pranayama</em> with extended exhalation (<em>Rechaka</em>) to stimulate the vagus nerve.",
+            kama: "Rhythmic respiratory synchronization to modulate arousal and prevent tension-induced breath-holding.",
+            conv: "Increased heart rate variability (HRV) and ventral vagal tone."
+          }
+        ],
+        biomechSystems: [
+          {
+            tag: "SYSTEM 01 · PELVIC DIAPHRAGM",
+            title: "Pelvic Floor & Intra-Abdominal Stability",
+            body: "Coordination between <em>Mula Bandha</em> (gentle elevation of pubococcygeus and iliococcygeus) and <em>Uddiyana Bandha</em> (transversus abdominis activation) stabilizes the sacroiliac joint and modulates intra-abdominal pressure without impeding diaphragmatic excursion.",
+            meta: "Key structures: Levator ani, transversus abdominis, endopelvic fascia."
+          },
+          {
+            tag: "SYSTEM 02 · COXOFEMORAL JOINT",
+            title: "Hip Kinematics & Pelvic Tilt Mechanics",
+            body: "Controlled anterior and posterior pelvic tilt governs mechanical load across lumbar intervertebral discs (L4–L5, L5–S1). Femoral external rotation and abduction require coordinated release of the adductor complex and iliopsoas.",
+            meta: "Functional ROM: Flexion 115°–125° · Abduction 45° · External rotation 45°–60°."
+          },
+          {
+            tag: "SYSTEM 03 · SPINE & FASCIAL CHAINS",
+            title: "Vertebral Articulation & Thoracolumbar Fascia",
+            body: "Axial extensions distribute mechanical tension along the deep front line and thoracolumbar fascia, strengthening the multifidus and erector spinae while decompressing anterior intervertebral spaces.",
+            meta: "Key structures: Multifidus, erector spinae, anterior longitudinal ligament."
+          },
+          {
+            tag: "SYSTEM 04 · AUTONOMIC NEUROPHYSIOLOGY",
+            title: "Vagal Tone, Interoception & Pranayama",
+            body: "Slow paced breathing (5–6 breaths/min) with a prolonged expiratory phase stimulates aortic baroreceptors and myelinated vagal afferents, supporting autonomic co-regulation and proprioceptive precision.",
+            meta: "Biomarkers: Elevated RMSSD (HRV), HPA-axis modulation."
+          }
+        ],
+        postures: [
+          {
+            id: "baddha-konasana",
+            level: "beginner",
+            sanskrit: "BADDHA KONASANA",
+            name: "Bound Angle Posture",
+            image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=80",
+            alt: "Real photograph of seated hip-opening yoga posture practice",
+            assetPath: "assets/images/real_posture_01.jpg",
+            muscles: "Lengthens adductor longus, brevis, magnus, and gracilis; isometric engagement of gluteus medius, piriformis, and erector spinae.",
+            biomech: "Bilateral coxofemoral flexion, abduction, and external rotation with neutral pelvis to preserve physiological lumbar lordosis.",
+            breath: "Slow diaphragmatic breathing (1:1.5 inhale-to-exhale ratio) with subtle Mula Bandha engagement at end-exhalation.",
+            contra: "Acute medial meniscus or medial collateral ligament knee injury; acute osteitis pubis without thigh support."
+          },
+          {
+            id: "malasana",
+            level: "beginner",
+            sanskrit: "MALASANA",
+            name: "Somatic Deep Squat",
+            image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=80",
+            alt: "Real photograph of yoga practitioner focusing on postural alignment and breath",
+            assetPath: "assets/images/real_posture_02.jpg",
+            muscles: "Eccentric lengthening of soleus, gastrocnemius, hamstrings, and lumbar paraspinal muscles; active pelvic floor release.",
+            biomech: "Maximal talocrural dorsiflexion (>25°), full knee and hip flexion, with gravitational sacral decompression.",
+            breath: "Posterior costal and low pelvic breathing, allowing three-dimensional pelvic diaphragm expansion on inhalation.",
+            contra: "Severe patellofemoral pathology, recent Achilles tendon rupture, or unsupervised symptomatic pelvic organ prolapse."
+          },
+          {
+            id: "bhujangasana",
+            level: "intermediate",
+            sanskrit: "BHUJANGASANA",
+            name: "Axial Cobra Extension",
+            image: "https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=900&q=80",
+            alt: "Real photograph of thoracic and lumbar spinal extension in yoga practice",
+            assetPath: "assets/images/real_posture_03.jpg",
+            muscles: "Concentric activation of erector spinae, multifidus, rhomboids, and lower trapezius; lengthens rectus abdominis and iliopsoas.",
+            biomech: "Segmental thoracic extension (30°–45°) avoiding isolated L4–L5 hinge via subtle posterior pelvic tilt and pubic grounding.",
+            breath: "Expansive thoracic inhalation during sternal lift; sustained exhalation maintaining scapular depression.",
+            contra: "Unstable lumbar spondylolisthesis, acute lumbar spinal stenosis, or severe carpal tunnel syndrome."
+          },
+          {
+            id: "setu-bandha",
+            level: "intermediate",
+            sanskrit: "SETU BANDHA SARVANGASANA",
+            name: "Articulated Pelvic Stability Bridge",
+            image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80",
+            alt: "Real photograph of neuromuscular posterior chain and pelvic stability training",
+            assetPath: "assets/images/real_posture_04.jpg",
+            muscles: "Dominant recruitment of gluteus maximus, hamstrings, transversus abdominis, and pelvic floor; lengthens hip flexors and pectoralis minor.",
+            biomech: "Neutral hip extension (0°–10°) with knees aligned over ankles, preventing compensatory femoral external rotation.",
+            breath: "Exhalation engaging Mula and Uddiyana Bandha during pelvic lift; brief post-expiratory retention (Bahya Kumbhaka).",
+            contra: "Acute cervicalgia, symptomatic cervical disc herniation, or uncontrolled arterial hypertension."
+          },
+          {
+            id: "upavistha-konasana",
+            level: "advanced",
+            sanskrit: "UPAVISTHA KONASANA",
+            name: "Wide-Angle Seated Forward Flexion",
+            image: "https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&w=900&q=80",
+            alt: "Real photograph of posterior chain flexibility and hip abduction in yoga",
+            assetPath: "assets/images/real_posture_05.jpg",
+            muscles: "Deep lengthening of semitendinosus, semimembranosus, biceps femoris, adductor magnus, and gracilis; quadriceps and dorsiflexor activation.",
+            biomech: "Bilateral coxofemoral abduction (90°–120°) paired with pure anterior pelvic tilt over the ischial tuberosities.",
+            breath: "Gentle Ujjayi Pranayama with slow 6–8 second exhalations to downregulate the myotatic stretch reflex.",
+            contra: "Proximal hamstring tendinopathy, acute posterior lumbar disc protrusion, or active sciatica."
+          },
+          {
+            id: "dhanurasana",
+            level: "advanced",
+            sanskrit: "DHANURASANA",
+            name: "Full Anterior Chain Bow",
+            image: "https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?auto=format&fit=crop&w=900&q=80",
+            alt: "Real photograph of advanced full-body spinal extension posture in yoga studio",
+            assetPath: "assets/images/real_posture_06.jpg",
+            muscles: "Simultaneous posterior chain activation (gluteus maximus, hamstrings, thoracic extensors) with intense lengthening of iliopsoas, rectus femoris, and pectorals.",
+            biomech: "Global spinal and coxofemoral extension with glenohumeral external rotation to protect the rotator cuff.",
+            breath: "Controlled upper intercostal respiration, modulating intra-abdominal pressure against the floor on inhalation.",
+            contra: "Recent abdominal surgery, inguinal or umbilical hernia, pregnancy, and acute shoulder or lumbar injuries."
+          }
+        ],
+        bibliography: [
+          {
+            authors: "Mallinson, J., & Singleton, M. (2017)",
+            title: "Roots of Yoga. Penguin Classics (Critical philological anthology of Sanskrit yoga treatises, bandhas, and pranayama).",
+            doi: "https://doi.org/10.1093/oso/9780198798125.001.0001"
+          },
+          {
+            authors: "Doniger, W., & Kakar, S. (2002)",
+            title: "Vatsyayana Mallanaga's Kamasutra: A New, Complete English Translation of the Sanskrit Text. Oxford University Press.",
+            doi: "https://doi.org/10.1093/owc/9780199539161.001.0001"
+          },
+          {
+            authors: "Porges, S. W. (2007)",
+            title: "The polyvagal perspective. Biological Psychology, 74(2), 116–143. (Neurophysiological basis of vagal tone, breathing, and somatic co-regulation).",
+            doi: "https://doi.org/10.1016/j.biopsycho.2006.06.009"
+          },
+          {
+            authors: "Cramer, H., Krucoff, C., & Dobos, G. (2013)",
+            title: "Adverse events associated with yoga: a systematic review of published case reports and case series. PLoS ONE, 8(10), e75515.",
+            doi: "https://doi.org/10.1371/journal.pone.0075515"
+          },
+          {
+            authors: "Brotto, L. A., Krychman, M., & Jacobson, P. (2008)",
+            title: "Eastern approaches for enhancing women's sexuality: mindfulness, acupuncture, and yoga. Journal of Sexual Medicine, 5(12), 2741–2748.",
+            doi: "https://doi.org/10.1111/j.1743-6109.2008.01071.x"
+          }
+        ]
+      },
+
+      fr: {
+        kicker: "DÉPÔT SOMATIQUE ET BIOMÉCANIQUE",
+        themeLight: "Mode Clair",
+        themeDark: "Mode Sombre",
+        heroBadge: "INDOLOGIE · BIOMÉCANIQUE APPLIQUÉE · PHYSIOLOGIE AUTONOME",
+        heroTitle: "Relation Anatomique, Historique et Biomécanique entre le Yoga Classique et le Kama Sutra",
+        heroLead: "Une étude académique et somatique examinant la convergence physiologique entre les disciplines posturales du Hatha Yoga et les traités classiques indiens sur la conscience sensorielle, le contrôle neuromusculaire pelvien, la mobilité articulaire et la régulation autonome.",
+        navHistory: "01. Cadre Historique et Philosophique",
+        navBiomech: "02. Anatomie et Biomécanique",
+        navPostures: "03. Postures et Asanas",
+        navBib: "04. Bibliographie et DOIs",
+        sec1Num: "SECTION 01 · PHILOLOGIE ET HISTOIRE DES IDÉES",
+        sec1Title: "Fondements Historiques et Philosophiques : Purusharthas, Yoga et Kama",
+        sec1Desc: "Dans la tradition philosophique classique de l'Inde, le développement humain intégral s'articule autour des quatre Purusharthas (buts légitimes de l'existence), évitant aussi bien l'ascétisme destructeur que l'indulgence dénuée de conscience somatique.",
+        cardPurushaTitle: "Les Quatre Purusharthas et la Place du Kama",
+        cardPurushaP1: "Le système éthico-anthropologique classique équilibre <strong>Dharma</strong> (ordre éthique et devoir), <strong>Artha</strong> (subsistance matérielle et bien-être), <strong>Kama</strong> (perception esthétique, affectivité et plénitude sensorielle) et <strong>Moksha</strong> (libération cognitive).",
+        cardPurushaP2: "Rédigé par Vatsyayana Mallanaga vers le IIIe siècle apr. J.-C., le <em>Kama Sutra</em> systématise la culture de l'attention somatique, la coordination respiratoire et la mobilité articulaire comme fondements de la santé relationnelle et de l'équilibre psychophysique.",
+        cardYogaTitle: "Sthira Sukham Asanam et Prana-Vidya",
+        cardYogaP1: "Dans les <em>Yoga Sutras</em> de Patanjali (II.46–48), l'<em>asana</em> se définit par deux qualités biomécaniques précises : <strong>Sthira</strong> (stabilité structurelle et tonus postural) et <strong>Sukha</strong> (aisance et absence de résistance inutile ou de douleur).",
+        cardYogaP2: "Plus tard, des traités tels que la <em>Hatha Yoga Pradipika</em> (XVe siècle) développent les <em>Bandhas</em> (verrous neuromusculaires des diaphragmes pelvien et abdominal) et le <em>Pranayama</em>, reliant directement le contrôle viscéral à la stabilité rachidienne.",
+        thDim: "Dimension Analytique",
+        thYoga: "Tradition Hatha / Raja Yoga",
+        thKama: "Traité Classique Kama Sutra",
+        thConv: "Convergence Physiologique",
+        sec2Num: "SECTION 02 · PHYSIOLOGIE ET KINÉSIOLOGIE",
+        sec2Title: "Anatomie Appliquée et Biomécanique du Mouvement Somatique",
+        sec2Desc: "Analyse fonctionnelle des systèmes musculo-squelettique, fascial et autonome impliqués dans la stabilité pelvienne, l'amplitude articulaire coxofémorale et la régulation vagale.",
+        sec3Num: "SECTION 03 · CATALOGUE BIOMÉCANIQUE GRADUÉ",
+        sec3Title: "Postures et Asanas : Progression Anatomique et Contrôle Neuromusculaire",
+        sec3Desc: "Sélection de postures fondamentales classées selon l'exigence biomécanique. Chaque fiche précise la musculature agoniste/antagoniste, les angles articulaires, le protocole respiratoire et les contre-indications cliniques.",
+        filterAll: "Toutes les Postures (6)",
+        filterBeg: "Niveau Débutant",
+        filterInt: "Niveau Intermédiaire",
+        filterAdv: "Niveau Avancé",
+        sec4Num: "SECTION 04 · SOURCES SCIENTIFIQUES ET INDOLOGIQUES",
+        sec4Title: "Bibliographie Vérifiable et Références avec DOI",
+        sec4Desc: "Littérature évaluée par des pairs en neurophysiologie autonome, biomécanique du yoga, médecine physique et philologie sanskrite critique.",
+        footerRepo: "Code Source sur GitHub",
+        labels: {
+          muscles: "Musculature Principale",
+          biomech: "Biomécanique et Angles Articulaires",
+          breath: "Protocole de Pranayama",
+          contra: "Contre-indications Cliniques",
+          beginner: "Débutant",
+          intermediate: "Intermédiaire",
+          advanced: "Avancé"
+        },
+        comparativeRows: [
+          {
+            dim: "Finalité Téléologique",
+            yoga: "Intégration cognitive et cessation des fluctuations mentales (<em>Chitta Vritti Nirodha</em>).",
+            kama: "Culture raffinée de la perception sensorielle, de l'empathie somatique et de l'harmonie relationnelle.",
+            conv: "Régulation consciente de l'intéroception et réduction de l'hyperactivation sympathique."
+          },
+          {
+            dim: "Contrôle Pelvien et Sangle Profonde",
+            yoga: "Activation tonique de <em>Mula Bandha</em> et <em>Uddiyana Bandha</em> pour contenir le Prana.",
+            kama: "Contrôle fin de la musculature du plancher pelvien, endurance isométrique et relâchement sélectif.",
+            conv: "Synergie entre le diaphragme thoracique, le transverse de l'abdomen et l'élévateur de l'anus."
+          },
+          {
+            dim: "Mobilité Coxofémorale",
+            yoga: "Ouverture progressive en rotation externe, abduction et flexion pelvienne (<em>Padmasana, Konasana</em>).",
+            kama: "Adaptabilité articulaire de la hanche et du rachis lombaire pour maintenir des alignements sans fatigue.",
+            conv: "Allongement excentrique de l'iliopsoas, des adducteurs et des rotateurs profonds (piriforme)."
+          },
+          {
+            dim: "Respiration et Système Nerveux",
+            yoga: "<em>Pranayama</em> avec expiration prolongée (<em>Rechaka</em>) pour stimuler le nerf vague.",
+            kama: "Synchronisation respiratoire rythmique pour moduler l'éveil et éviter l'apnée due à la tension.",
+            conv: "Augmentation de la variabilité de la fréquence cardiaque (VFC) et du tonus vagal ventral."
+          }
+        ],
+        biomechSystems: [
+          {
+            tag: "SYSTÈME 01 · DIAPHRAGME PELVIEN",
+            title: "Plancher Pelvien et Stabilité Intra-Abdominale",
+            body: "La coordination entre <em>Mula Bandha</em> (élévation douce du pubococcygien et de l'iliococcygien) et <em>Uddiyana Bandha</em> (activation du transverse) stabilise l'articulation sacro-iliaque et module la pression intra-abdominale sans entraver l'excursion diaphragmatique.",
+            meta: "Structures clés : Levator ani, transversus abdominis, fascia endopelvien."
+          },
+          {
+            tag: "SYSTÈME 02 · ARTICULATION COXOFÉMORALE",
+            title: "Cinématique de la Hanche et Bascule Pelvienne",
+            body: "L'antéversion et la rétroversion contrôlées du bassin déterminent la charge sur les disques intervertébraux lombaires (L4-L5, L5-S1). La rotation externe et l'abduction fémorale requièrent un relâchement coordonné des adducteurs et de l'iliopsoas.",
+            meta: "Amplitude fonctionnelle : Flexion 115°–125° · Abduction 45° · Rotation externe 45°–60°."
+          },
+          {
+            tag: "SYSTÈME 03 · RACHIS ET CHAÎNES FASCIALES",
+            title: "Articulation Vertébrale et Fascia Thoraco-Lombaire",
+            body: "Les extensions axiales répartissent la charge mécanique le long de la ligne frontale profonde et du fascia thoraco-lombaire, renforçant les multifides et les érecteurs du rachis tout en décomprimant l'espace intervertébral antérieur.",
+            meta: "Structures clés : Multifidus, erector spinae, ligament longitudinal antérieur."
+          },
+          {
+            tag: "SYSTÈME 04 · NEUROPHYSIOLOGIE AUTONOME",
+            title: "Tonus Vagal, Intéroception et Pranayama",
+            body: "La respiration lente (5–6 cycles/min) avec phase expiratoire prolongée stimule les barorécepteurs aortiques et les afférences vagales myélinisées, favorisant la co-régulation autonome et la précision proprioceptive.",
+            meta: "Biomarqueurs : Hausse du RMSSD (VFC), modulation de l'axe HPA."
+          }
+        ],
+        postures: [
+          {
+            id: "baddha-konasana",
+            level: "beginner",
+            sanskrit: "BADDHA KONASANA",
+            name: "Posture de l'Angle Lié",
+            image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=80",
+            alt: "Photographie réelle d'une pratique de yoga assise d'ouverture des hanches",
+            assetPath: "assets/images/real_posture_01.jpg",
+            muscles: "Allongement des court, long et grand adducteurs et du gracile ; activation isométrique du moyen fessier, du piriforme et des érecteurs du rachis.",
+            biomech: "Flexion, abduction et rotation externe bilatérales de l'articulation coxofémorale avec bassin neutre pour préserver la lordose lombaire physiologique.",
+            breath: "Respiration diaphragmatique lente (ratio 1:1.5 inspiration/expiration) avec activation douce de Mula Bandha en fin d'expiration.",
+            contra: "Lésions aiguës du ménisque médial ou du ligament collatéral médial du genou ; pubalgie aiguë sans support sous les cuisses."
+          },
+          {
+            id: "malasana",
+            level: "beginner",
+            sanskrit: "MALASANA",
+            name: "Flexion Profonde Somatique",
+            image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=80",
+            alt: "Photographie réelle d'une pratique de yoga axée sur l'alignement postural et la respiration",
+            assetPath: "assets/images/real_posture_02.jpg",
+            muscles: "Allongement excentrique du soléaire, des gastrocnémiens, des ischio-jambiers et des paravertébraux lombaires ; relâchement actif du plancher pelvien.",
+            biomech: "Dorsiflexion talo-crurale maximale (>25°), flexion complète du genou et de la hanche, avec décompression gravitaire du sacrum.",
+            breath: "Respiration costale postérieure et pelvienne basse, permettant l'expansion tridimensionnelle du diaphragme pelvien à l'inspiration.",
+            contra: "Pathologie fémoro-patellaire sévère, rupture récente du tendon d'Achille ou prolapsus pelvien symptomatique non supervisé."
+          },
+          {
+            id: "bhujangasana",
+            level: "intermediate",
+            sanskrit: "BHUJANGASANA",
+            name: "Extension Axiale du Cobra",
+            image: "https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=900&q=80",
+            alt: "Photographie réelle d'extension thoracique et lombaire en pratique de yoga",
+            assetPath: "assets/images/real_posture_03.jpg",
+            muscles: "Activation concentrique des érecteurs du rachis, multifides, rhomboïdes et trapèze inférieur ; allongement du droit de l'abdomen et de l'iliopsoas.",
+            biomech: "Extension thoracique segmentaire (30°–45°) évitant l'hyperextension isolée en L4-L5 par une légère rétroversion pelvienne.",
+            breath: "Inspiration thoracique expansive lors de l'élévation sternale ; expiration soutenue en maintenant l'abaissement scapulaire.",
+            contra: "Spondylolisthésis lombaire instable, sténose du canal lombaire aiguë ou syndrome du canal carpien sévère."
+          },
+          {
+            id: "setu-bandha",
+            level: "intermediate",
+            sanskrit: "SETU BANDHA SARVANGASANA",
+            name: "Pont Articulé de Stabilité Pelvienne",
+            image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80",
+            alt: "Photographie réelle d'entraînement neuromusculaire de la chaîne postérieure et stabilité pelvienne",
+            assetPath: "assets/images/real_posture_04.jpg",
+            muscles: "Recrutement dominant du grand fessier, des ischio-jambiers, du transverse et du plancher pelvien ; allongement des fléchisseurs de hanche.",
+            biomech: "Extension neutre de hanche (0°–10°) avec genoux alignés au-dessus des chevilles, évitant la rotation externe fémorale compensatoire.",
+            breath: "Expiration engageant Mula et Uddiyana Bandha lors de l'élévation pelvienne ; brève rétention à poumons vides (Bahya Kumbhaka).",
+            contra: "Cervicalgie aiguë, hernie discale cervicale symptomatique ou hypertension artérielle non contrôlée."
+          },
+          {
+            id: "upavistha-konasana",
+            level: "advanced",
+            sanskrit: "UPAVISTHA KONASANA",
+            name: "Flexion Antérieure en Angle Ouvert",
+            image: "https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&w=900&q=80",
+            alt: "Photographie réelle de souplesse de la chaîne postérieure et d'ouverture articulaire en yoga",
+            assetPath: "assets/images/real_posture_05.jpg",
+            muscles: "Allongement profond du semi-tendineux, semi-membraneux, biceps fémoral, grand adducteur et gracile ; activation des quadriceps et dorsifléchisseurs.",
+            biomech: "Abduction bilatérale coxofémorale (90°–120°) combinée à une antéversion pelvienne pure sur les tubérosités ischiatiques.",
+            breath: "Pranayama Ujjayi doux avec expirations lentes de 6 à 8 secondes pour inhiber le réflexe myotatique d'étirement.",
+            contra: "Tendinopathie proximale des ischio-jambiers, protrusion discale lombaire postérieure aiguë ou sciatique active."
+          },
+          {
+            id: "dhanurasana",
+            level: "advanced",
+            sanskrit: "DHANURASANA",
+            name: "Arc Complet de la Chaîne Antérieure",
+            image: "https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?auto=format&fit=crop&w=900&q=80",
+            alt: "Photographie réelle d'une posture avancée d'extension intégrale en studio de yoga",
+            assetPath: "assets/images/real_posture_06.jpg",
+            muscles: "Activation simultanée de la chaîne postérieure (grand fessier, ischio-jambiers, extenseurs thoraciques) avec allongement intense de l'iliopsoas et du droit fémoral.",
+            biomech: "Extension globale du rachis et de l'articulation coxofémorale avec rotation externe gléno-humérale pour protéger la coiffe des rotateurs.",
+            breath: "Respiration intercostale haute contrôlée, modulant la pression abdominale contre le sol lors de la phase inspiratoire.",
+            contra: "Chirurgie abdominale récente, hernie inguinale ou ombilicale, grossesse et lésions aiguës de l'épaule ou du rachis lombaire."
+          }
+        ],
+        bibliography: [
+          {
+            authors: "Mallinson, J., & Singleton, M. (2017)",
+            title: "Roots of Yoga. Penguin Classics (Critical philological anthology of Sanskrit yoga treatises, bandhas, and pranayama).",
+            doi: "https://doi.org/10.1093/oso/9780198798125.001.0001"
+          },
+          {
+            authors: "Doniger, W., & Kakar, S. (2002)",
+            title: "Vatsyayana Mallanaga's Kamasutra: A New, Complete English Translation of the Sanskrit Text. Oxford University Press.",
+            doi: "https://doi.org/10.1093/owc/9780199539161.001.0001"
+          },
+          {
+            authors: "Porges, S. W. (2007)",
+            title: "The polyvagal perspective. Biological Psychology, 74(2), 116–143. (Neurophysiological basis of vagal tone, breathing, and somatic co-regulation).",
+            doi: "https://doi.org/10.1016/j.biopsycho.2006.06.009"
+          },
+          {
+            authors: "Cramer, H., Krucoff, C., & Dobos, G. (2013)",
+            title: "Adverse events associated with yoga: a systematic review of published case reports and case series. PLoS ONE, 8(10), e75515.",
+            doi: "https://doi.org/10.1371/journal.pone.0075515"
+          },
+          {
+            authors: "Brotto, L. A., Krychman, M., & Jacobson, P. (2008)",
+            title: "Eastern approaches for enhancing women's sexuality: mindfulness, acupuncture, and yoga. Journal of Sexual Medicine, 5(12), 2741–2748.",
+            doi: "https://doi.org/10.1111/j.1743-6109.2008.01071.x"
+          }
+        ]
+      }
+    };
+
+    /* ==========================================================================
+       APPLICATION STATE & RENDER ENGINE
+       ========================================================================== */
+    const state = {
+      lang: "es",
+      level: "all",
+      theme: "dark"
+    };
+
+    function renderDynamicLists() {
+      const dict = I18N_CONTENT[state.lang];
+
+      // 1. Render Comparative Table
+      const tableBody = document.getElementById("comparativeTableBody");
+      tableBody.innerHTML = dict.comparativeRows.map(row => `
+        <tr>
+          <td><strong>${row.dim}</strong></td>
+          <td>${row.yoga}</td>
+          <td>${row.kama}</td>
+          <td>${row.conv}</td>
+        </tr>
+      `).join("");
+
+      // 2. Render Biomechanical Systems
+      const biomechGrid = document.getElementById("biomechGrid");
+      biomechGrid.innerHTML = dict.biomechSystems.map(sys => `
+        <article class="biomech-card">
+          <span class="biomech-tag">${sys.tag}</span>
+          <h3>${sys.title}</h3>
+          <p>${sys.body}</p>
+          <div class="biomech-meta">${sys.meta}</div>
+        </article>
+      `).join("");
+
+      // 3. Render Filtered Postures (Strict Real Photography Policy)
+      const posturesGrid = document.getElementById("posturesGrid");
+      const filtered = state.level === "all"
+        ? dict.postures
+        : dict.postures.filter(p => p.level === state.level);
+
+      posturesGrid.innerHTML = filtered.map(p => `
+        <article class="posture-card">
+          <div class="posture-media">
+            <img
+              src="${p.image}"
+              alt="${p.alt}"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/900x540/18202f/d4a359?text=${encodeURIComponent(p.sanskrit)}';"
+            />
+            <span class="level-pill">${dict.labels[p.level]}</span>
+            <span class="asset-path-pill">${p.assetPath}</span>
+          </div>
+          <div class="posture-body">
+            <div>
+              <div class="sanskrit-name">${p.sanskrit}</div>
+              <h3 class="posture-title">${p.name}</h3>
+            </div>
+            <ul class="spec-list">
+              <li>
+                <span class="spec-label">${dict.labels.muscles}</span>
+                ${p.muscles}
+              </li>
+              <li>
+                <span class="spec-label">${dict.labels.biomech}</span>
+                ${p.biomech}
+              </li>
+              <li>
+                <span class="spec-label">${dict.labels.breath}</span>
+                ${p.breath}
+              </li>
+              <li>
+                <span class="spec-label">${dict.labels.contra}</span>
+                ${p.contra}
+              </li>
+            </ul>
+          </div>
+        </article>
+      `).join("");
+
+      // 4. Render Verifiable Bibliography
+      const bibList = document.getElementById("bibliographyList");
+      bibList.innerHTML = dict.bibliography.map(item => `
+        <article class="bib-item">
+          <div class="bib-authors">${item.authors}</div>
+          <div class="bib-title">${item.title}</div>
+          <a href="${item.doi}" target="_blank" rel="noopener noreferrer" class="bib-doi">DOI: ${item.doi} ↗</a>
+        </article>
+      `).join("");
+    }
+
+    function applyLanguage(lang) {
+      if (!I18N_CONTENT[lang]) return;
+      state.lang = lang;
+      document.documentElement.lang = lang;
+
+      const dict = I18N_CONTENT[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      // Update theme button label according to current theme & selected language
+      const themeLabel = document.getElementById("themeLabel");
+      themeLabel.textContent = state.theme === "dark" ? dict.themeLight : dict.themeDark;
+
+      // Update active state on language buttons
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        const isCurrent = btn.getAttribute("data-lang") === lang;
+        btn.classList.toggle("active", isCurrent);
+        btn.setAttribute("aria-pressed", String(isCurrent));
+      });
+
+      renderDynamicLists();
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      const dict = I18N_CONTENT[state.lang];
+      document.getElementById("themeIcon").textContent = state.theme === "dark" ? "☀" : "☾";
+      document.getElementById("themeLabel").textContent = state.theme === "dark" ? dict.themeLight : dict.themeDark;
+    }
+
+    // Event Listeners
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang")));
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.level = btn.getAttribute("data-level");
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderDynamicLists();
+      });
+    });
+
+    // Initial render
+    applyLanguage("es");
+  </script>
+</body>
+</html>
