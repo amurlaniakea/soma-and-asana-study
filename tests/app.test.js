@@ -53,4 +53,14 @@ describe("soma-and-asana-study", () => {
     assert.match(html, /KAMA_52\s*=\s*\[.*Shanti-samadhi/);
     assert.match(html, /id="catalog-104"/);
   });
+  it("incluye 12 fotos reales y visor lightbox al hacer clic", () => {
+    for (let i = 1; i <= 12; i++) {
+      const num = i < 10 ? `0${i}` : `${i}`;
+      const p = `assets/images/real_posture_${num}.jpg`;
+      assert.ok(fs.existsSync(p), `Falta ${p}`);
+      assert.ok(fs.statSync(p).size > 5000, `${p} demasiado pequeño`);
+    }
+    assert.match(html, /id="asanaLightbox"/);
+    assert.match(html, /function openLightbox/);
+  });
 });
