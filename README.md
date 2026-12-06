@@ -115,3 +115,7 @@ soma-and-asana-study/
 ├── LICENSE                       # Licencia GNU AGPL-3.0-or-later
 └── README.md                     # Documentación académica trilingüe
 ```
+
+## Kama Sutra, Samprayogika y Control Somático
+* **Movilidad pélvica y cadera:** `real_posture_01.jpg` y `real_posture_03.jpg` ilustran apertura coxofemoral y control pélvico sin cizallamiento lumbar.
+* **Estabilidad axial y core:** `real_posture_02.jpg`, `real_posture_04.jpg`, `real_posture_05.jpg` y `real_posture_06.jpg` documentan resistencia isométrica, extensión espinal y regulación respiratoria.

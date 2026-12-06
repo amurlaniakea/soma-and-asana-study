@@ -21,4 +21,13 @@ describe("soma-and-asana-study", () => {
     assert.match(html, /MagoPredator/);
     assert.match(html, /SPAIN/);
   });
+
+  it("incluye fotografías reales en assets/images y referencia al Kama Sutra", () => {
+    for (let i = 1; i <= 6; i++) {
+      const p = `assets/images/real_posture_0${i}.jpg`;
+      assert.ok(fs.existsSync(p), `Falta ${p}`);
+      assert.ok(fs.statSync(p).size > 5000, `${p} demasiado pequeño o vacío`);
+    }
+    assert.match(readme, /Samprayogika/);
+  });
 });
