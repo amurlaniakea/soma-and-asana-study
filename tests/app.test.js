@@ -79,8 +79,11 @@ describe("soma-and-asana-study", () => {
       assert.doesNotMatch(kSvg, /<(circle|ellipse)/);
     }
   });
-  it("render104 muestra fotografías reales en lugar de rayas SVG", () => {
-    assert.match(html, /real_posture_.*object-position/);
+  it("render104 asigna un SVG individual a cada postura de Yoga y Kama Sutra", () => {
+    assert.match(html, /posture_yoga_'\+pad2\(i\+1\)\+'.svg'/);
+    assert.match(html, /posture_kama_'\+pad2\(i\+1\)\+'.svg'/);
+    assert.match(html, /object-fit:contain/);
+    assert.doesNotMatch(html, /%24\)\+1/);
   });
   it("incluye las 24 fotografías reales (real_posture_01 a real_posture_24)", () => {
     for (let i = 1; i <= 24; i++) {
@@ -89,7 +92,6 @@ describe("soma-and-asana-study", () => {
       assert.ok(fs.existsSync(p), `Falta ${p}`);
       assert.ok(fs.statSync(p).size > 5000, `${p} demasiado pequeño`);
     }
-    assert.match(html, /%24\)\+1/);
   });
   it("incluye la tarjeta de la cigüeña de París con ampliación en lightbox", () => {
     assert.match(html, /id="ciguenaParisCard"/);
