@@ -242,9 +242,19 @@
     "height": 1867
   },
   "Marjarasana-Bitilasana": {
-    "image": null,
-    "status": "pending",
-    "note": "No se localizó una fotografía específica con licencia verificada."
+    "image": "assets/images/yoga_asanas/asana_23.jpg",
+    "originalFile": "Composición de dos fotografías de Yoga at Your Park",
+    "source": "https://commons.wikimedia.org/wiki/File:Yoga_at_Your_Park_-_Bitilasana.jpg",
+    "sources": [
+      "https://commons.wikimedia.org/wiki/File:Yoga_at_Your_Park_-_Bitilasana.jpg",
+      "https://commons.wikimedia.org/wiki/File:Yoga_at_Your_Park_-_Bidalasana.jpg"
+    ],
+    "author": "Mary O’Neill",
+    "license": "Public domain in the United States (NPS)",
+    "licenseUrl": "https://www.nps.gov/aboutus/disclaimer.htm",
+    "matchType": "composición documentada de gato y vaca",
+    "width": 2020,
+    "height": 800
   },
   "Phalakasana": {
     "image": "assets/images/yoga_asanas/asana_24.jpg",
@@ -395,9 +405,15 @@
     "height": 1870
   },
   "Supta Padangusthasana": {
-    "image": null,
-    "status": "pending",
-    "note": "No se localizó una fotografía específica con licencia verificada."
+    "image": "assets/images/yoga_asanas/asana_38.jpg",
+    "originalFile": "pexels-marta-wave-6454024.jpeg",
+    "source": "https://www.pexels.com/photo/active-woman-practicing-utthita-supta-hasta-padangusthasana-posture-6454024/",
+    "author": "Marta Wave",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "matchType": "variante supina extendida",
+    "width": 4000,
+    "height": 6000
   },
   "Malasana": {
     "image": "assets/images/yoga_asanas/asana_39.jpg",

@@ -2,7 +2,7 @@
 
 Las imágenes se han buscado en categorías nominales de cada asana de Wikimedia Commons. Cuando no había una categoría utilizable, se aceptó una imagen de las galerías de Nina Mel o Heinz Grill únicamente si el nombre del archivo coincidía explícitamente con la postura.
 
-Solo se incorporan archivos con licencia CC BY, CC BY-SA, CC0 o dominio público. Los archivos se mantienen sin modificaciones; se conserva autoría, ficha original y licencia.
+Se incorporan imágenes con condiciones de reutilización verificables (CC BY, CC BY-SA, CC0, dominio público documentado en su jurisdicción y Pexels License). Se conserva autoría, fuente y condiciones aplicables; las composiciones derivadas se identifican y documentan.
 
 No se reutiliza una imagen para dos asanas. Las posturas sin coincidencia verificable se muestran como pendientes, sin sustituirlas por fotografías de posturas diferentes.
 
@@ -29,7 +29,6 @@ No se reutiliza una imagen para dos asanas. Las posturas sin coincidencia verifi
 | Ardha Matsyendrasana | `assets/images/yoga_asanas/asana_20.jpg` | Satheesan.vn | CC BY-SA 3.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:Ardha_matsyendrasanam.JPG) · [licencia](https://creativecommons.org/licenses/by-sa/3.0) |
 | Navasana | `assets/images/yoga_asanas/asana_21.jpg` | Mr. Yoga | CC BY-SA 4.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:Mr-yoga-upward-western-stretch.jpg) · [licencia](https://creativecommons.org/licenses/by-sa/4.0) |
 | Balasana | `assets/images/yoga_asanas/asana_22.jpg` | LYU ykpatel | CC BY 4.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:Yagnesh_Vandanasan.jpg) · [licencia](https://creativecommons.org/licenses/by/4.0) |
-| Marjarasana-Bitilasana | Pendiente | No se encontró una imagen única con licencia verificada |
 | Phalakasana | `assets/images/yoga_asanas/asana_24.jpg` | Andrea Coach G | CC BY-SA 4.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:Forearm_Plank_Phalakasana_variant_(outdoor_class).jpg) · [licencia](https://creativecommons.org/licenses/by-sa/4.0) |
 | Chaturanga Dandasana | `assets/images/yoga_asanas/asana_25.jpg` | Dave Rosenblum | CC BY 2.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:Yoga_(9707605806).jpg) · [licencia](https://creativecommons.org/licenses/by/2.0) |
 | Urdhva Mukha Svanasana | `assets/images/yoga_asanas/asana_26.jpg` | Barry Silver from Tokyo | CC BY 2.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:A_posture_in_ashtanga_yoga_(30).jpg) · [licencia](https://creativecommons.org/licenses/by/2.0) |
@@ -44,7 +43,6 @@ No se reutiliza una imagen para dos asanas. Las posturas sin coincidencia verifi
 | Halasana | `assets/images/yoga_asanas/asana_35.jpg` | Robin Lambrecht Ich habe alle Bildrechte von Herrn Lambrecht erworben. | CC BY-SA 4.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:Halasana,_Julija_Zora_Mazover_2022.jpg) · [licencia](https://creativecommons.org/licenses/by-sa/4.0) |
 | Matsyasana | `assets/images/yoga_asanas/asana_36.jpg` | Mona Hassan Abo-Abda | CC BY-SA 4.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:I_AM_ALIVE.jpg) · [licencia](https://creativecommons.org/licenses/by-sa/4.0) |
 | Supta Baddha Konasana | `assets/images/yoga_asanas/asana_37.jpg` | The original uploader was Trollderella at English Wikipedia ., cropped by Ludmiła Pilecka | CC BY-SA 2.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:Supta_baddha_konasana_variation.jpg) · [licencia](https://creativecommons.org/licenses/by-sa/2.0) |
-| Supta Padangusthasana | Pendiente | No se encontró una imagen única con licencia verificada |
 | Malasana | `assets/images/yoga_asanas/asana_39.jpg` | Mr. Yoga | CC BY-SA 4.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:Mr-yoga-lion-pose-in-garland-pose.jpg) · [licencia](https://creativecommons.org/licenses/by-sa/4.0) |
 | Gomukhasana | `assets/images/yoga_asanas/asana_40.jpg` | Marcocarvalho | CC BY 3.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:Raja_gomukhasana.jpg) · [licencia](https://creativecommons.org/licenses/by/3.0) |
 | Eka Pada Rajakapotasana | `assets/images/yoga_asanas/asana_41.jpg` | Tantrika72 | CC BY-SA 4.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:Mayadevitantra.jpg) · [licencia](https://creativecommons.org/licenses/by-sa/4.0) |
@@ -62,3 +60,5 @@ No se reutiliza una imagen para dos asanas. Las posturas sin coincidencia verifi
 
 Categoría de origen: https://commons.wikimedia.org/wiki/Category:Asanas_by_name
 | Marichyasana I | `assets/images/yoga_asanas/asana_19.jpg` | Yogini Asha | CC BY-SA 4.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:Marichyasana....jpg) · [licencia](https://creativecommons.org/licenses/by-sa/4.0) |
+| Marjarasana-Bitilasana | `assets/images/yoga_asanas/asana_23.jpg` (composición) | Mary O’Neill | Dominio público en EE. UU. (obra NPS) | [Gato / Cat Pose](https://commons.wikimedia.org/wiki/File:Yoga_at_Your_Park_-_Bitilasana.jpg) · [Vaca / Cow Pose](https://commons.wikimedia.org/wiki/File:Yoga_at_Your_Park_-_Bidalasana.jpg) · [nota NPS](https://www.nps.gov/aboutus/disclaimer.htm) |
+| Supta Padangusthasana | `assets/images/yoga_asanas/asana_38.jpg` | Marta Wave | Pexels License | [Foto original](https://www.pexels.com/photo/active-woman-practicing-utthita-supta-hasta-padangusthasana-posture-6454024/) · [licencia](https://www.pexels.com/license/) |
