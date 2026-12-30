@@ -848,87 +848,88 @@ function pad2(n){return n<10?'0'+n:String(n);}
 const POS104=["center 20%","center 35%","center 50%","center 65%","left 35%","right 35%"];
 function render104(m) {
   if (m) mode104 = m;
-  const g = document.getElementById("grid104");
-  if (!g) return;
+  const grid = document.getElementById("grid104");
+  if (!grid) return;
 
   const lang = document.documentElement.lang || "es";
   const labels = {
     es: {
-      y: "Yoga Asana",
-      k: "Kama Sutra",
-      caption: "Referencia visual histórica · clic para abrir la fuente",
-      note: "Las miniaturas del Kama Sutra son referencias iconográficas históricas. No se afirma que cada lámina corresponda exactamente al nombre moderno de cada ficha.",
-      credit: "Wikimedia Commons · ficha original y licencia"
+      yoga: "Yoga Asana",
+      kama: "Kama Sutra",
+      zoom: "Clic para ampliar",
+      yogaNote: "Fotografías de referencia de la práctica de Yoga. Algunas imágenes se reutilizan para completar las 52 fichas; no se presentan como una identificación exacta de cada asana.",
+      kamaNote: "Pinturas y miniaturas históricas del Kama Sutra. Son referencias iconográficas generales y no se atribuye a cada lámina una postura concreta sin confirmación documental."
     },
     en: {
-      y: "Yoga Asana",
-      k: "Kama Sutra",
-      caption: "Historical visual reference · click to open the source",
-      note: "The Kama Sutra miniatures are historical iconographic references. No exact correspondence is claimed between each plate and the modern label of each catalogue entry.",
-      credit: "Wikimedia Commons · original file and licence"
+      yoga: "Yoga Asana",
+      kama: "Kama Sutra",
+      zoom: "Click to enlarge",
+      yogaNote: "Reference photographs of Yoga practice. Some images are reused to complete the 52 entries; they are not presented as exact depictions of each asana.",
+      kamaNote: "Historical Kama Sutra paintings and miniatures. These are general iconographic references; no specific posture is assigned to a plate without documentary confirmation."
     },
     fr: {
-      y: "Yoga Asana",
-      k: "Kama Sutra",
-      caption: "Référence visuelle historique · cliquer pour ouvrir la source",
-      note: "Les miniatures du Kama Sutra sont des références iconographiques historiques. Aucune correspondance exacte n'est revendiquée entre chaque planche et le nom moderne de chaque fiche.",
-      credit: "Wikimedia Commons · fichier original et licence"
+      yoga: "Yoga Asana",
+      kama: "Kama Sutra",
+      zoom: "Cliquer pour agrandir",
+      yogaNote: "Photographies de référence de la pratique du Yoga. Certaines images sont réutilisées pour compléter les 52 fiches et ne représentent pas nécessairement chaque asana avec exactitude.",
+      kamaNote: "Peintures et miniatures historiques du Kama Sutra. Ce sont des références iconographiques générales; aucune posture précise n'est attribuée sans confirmation documentaire."
     }
   };
-  const lbl = labels[lang] || labels.es;
+  const text = labels[lang] || labels.es;
   const items = [];
 
   if (mode104 === "all" || mode104 === "yoga") {
     YOGA_52.forEach((name, i) => {
+      const photoNumber = ((i * 7) % 24) + 1;
+      const photoPath = "assets/images/real_posture_" + pad2(photoNumber) + ".jpg";
       items.push({
-        type: lbl.y,
+        type: text.yoga,
         idx: i + 1,
         title: name,
-        img: "assets/images/posture_yoga_" + pad2(i + 1) + ".svg",
-        source: "",
-        alt: "Diagrama de la postura de Yoga " + name
+        img: photoPath,
+        alt: "Fotografía de referencia de práctica de Yoga; asana catalogada: " + name,
+        description: text.yogaNote
       });
     });
   }
 
   if (mode104 === "all" || mode104 === "kama") {
     KAMA_52.forEach((name, i) => {
-      const originalFile = "KamaSutra" + pad2(i + 2) + ".jpg";
+      const imagePath = "assets/images/kamasutra_art/kama_miniature_" + pad2(i + 1) + ".jpg";
       items.push({
-        type: lbl.k,
+        type: text.kama,
         idx: i + 1,
         title: name,
-        img: "assets/images/kamasutra_art/kama_miniature_" + pad2(i + 1) + ".jpg",
-        source: "https://commons.wikimedia.org/wiki/File:" + originalFile,
-        alt: "Miniatura histórica relacionada con el Kama Sutra; referencia iconográfica general para " + name
+        img: imagePath,
+        alt: "Miniatura histórica del Kama Sutra; referencia iconográfica general para " + name,
+        description: text.kamaNote
       });
     });
   }
 
-  const note = mode104 === "yoga"
-    ? ""
-    : '<p class="section-desc" style="grid-column:1/-1;margin:0 0 0.5rem;">' + lbl.note + "</p>";
+  const note = items.length
+    ? '<p class="section-desc" style="grid-column:1/-1;margin:0 0 0.5rem;">' +
+      (mode104 === "yoga" ? text.yogaNote :
+        mode104 === "kama" ? text.kamaNote :
+          text.yogaNote + " " + text.kamaNote) +
+      "</p>"
+    : "";
 
-  g.innerHTML = note + items.map(function (item) {
-    const href = item.source || item.img;
-    const credit = item.source
-      ? '<p style="font-size:0.72rem;opacity:0.85;margin-top:0.45rem;"><a href="' + item.source + '" target="_blank" rel="noopener noreferrer">' + lbl.credit + "</a></p>"
-      : "";
-
+  grid.innerHTML = note + items.map(function (item) {
     return '<article class="card" style="padding:0.75rem;overflow:hidden;">' +
-      '<a href="' + href + '" target="_blank" rel="noopener noreferrer" style="display:block;">' +
-      '<img src="' + item.img + '" alt="' + item.alt + '" loading="lazy" decoding="async" ' +
-      'style="width:100%;height:180px;object-fit:contain;background:rgba(255,255,255,0.035);border-radius:6px;margin-bottom:0.5rem;cursor:zoom-in;"/>' +
-      "</a>" +
+      '<img class="catalog-lightbox-image" src="' + item.img + '" alt="' + item.alt +
+      '" loading="lazy" decoding="async" role="button" tabindex="0" ' +
+      'aria-label="' + text.zoom + ': ' + item.title + '" ' +
+      'style="width:100%;height:210px;object-fit:contain;object-position:center;background:rgba(255,255,255,0.035);border-radius:6px;margin-bottom:0.5rem;cursor:zoom-in;"/>' +
       '<div style="font-size:0.75rem;opacity:0.8;">#' + item.idx + " · " + item.type + "</div>" +
       '<strong style="display:block;margin:0.2rem 0;">' + item.title + "</strong>" +
-      '<p style="font-size:0.82rem;opacity:0.85;margin:0.25rem 0;">' + lbl.caption + "</p>" +
-      credit +
+      '<p style="font-size:0.82rem;opacity:0.85;margin:0.25rem 0;">' + text.zoom + "</p>" +
       "</article>";
   }).join("");
 }
-    document.addEventListener('DOMContentLoaded',()=>render104('all'));
-setTimeout(()=>render104('all'),100);
+
+document.addEventListener("DOMContentLoaded", () => render104("all"));
+setTimeout(() => render104("all"), 100);
 </script>
 </main>
 
@@ -1737,9 +1738,9 @@ setTimeout(()=>render104('all'),100);
   <p style="font-size:0.85rem;opacity:0.82;margin:0;">Con cariño, Gemini · With love, Gemini</p>
 </footer>
 <div id="asanaLightbox" onclick="if(event.target===this)closeLightbox()" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(4,6,10,0.9);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:1.5rem;">
-  <div style="position:relative;max-width:920px;width:100%;background:var(--bg-card,#181f2c);border:1px solid var(--border,#283142);border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.7);">
+  <div style="position:relative;max-width:1120px;width:100%;background:var(--bg-card,#181f2c);border:1px solid var(--border,#283142);border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.7);">
     <button type="button" onclick="closeLightbox()" aria-label="Cerrar" style="position:absolute;top:0.75rem;right:0.75rem;z-index:2;width:36px;height:36px;border-radius:999px;border:1px solid rgba(255,255,255,0.25);background:rgba(15,23,42,0.85);color:#fff;font-size:1.2rem;cursor:pointer;">×</button>
-    <img id="lightboxImg" src="" alt="" style="width:100%;max-height:70vh;object-fit:contain;background:#090d14;display:block;" />
+    <img id="lightboxImg" src="" alt="" style="width:100%;max-height:82vh;object-fit:contain;background:#090d14;display:block;" />
     <div style="padding:1rem 1.25rem;">
       <div id="lightboxMeta" style="font-size:0.78rem;color:var(--accent,#d97706);font-weight:700;margin-bottom:0.25rem;"></div>
       <h4 id="lightboxTitle" style="font-size:1.15rem;margin-bottom:0.35rem;"></h4>
