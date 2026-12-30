@@ -45,7 +45,7 @@ El rendimiento somático y la salud articular en ambas tradiciones dependen de c
 
 ### 3. Catálogo de Posturas y Asanas (Clasificación Biomecánica)
 
-| Nivel / Enfoque | Asana / Postura | Grupo Muscular Principal | Beneficio Fisiológico y Somático | Referencia Visual Real |
+| Nivel / Enfoque | Asana / Postura | Grupo Muscular Principal | Beneficio Fisiológico y Somático | Referencia Visual |
 | :--- | :--- | :--- | :--- | :--- |
 | **Nivel 1 · Base Pélvica** | **Baddha Konasana** *(Ángulo Atado)* | Aductores, iliopsoas, suelo pélvico | Descompresión sacroilíaca y vascularización pélvica | ![Baddha Konasana - Fotografía Real](assets/images/foto_real_baddha_konasana.jpg) |
 | **Nivel 1 · Estabilidad Axial** | **Setu Bandhasana** *(Puente Pélvico)* | Glúteo mayor, isquiotibiales, extensores espinales | Estabilización lumbo-pélvica y activación de cadena posterior | ![Setu Bandhasana - Fotografía Real](assets/images/foto_real_setu_bandhasana.jpg) |
@@ -53,7 +53,7 @@ El rendimiento somático y la salud articular en ambas tradiciones dependen de c
 | **Nivel 2 · Extensión Torácica** | **Bhujangasana** *(Extensión de Columna)* | Erectores torácicos, serrato anterior, recto abdominal (excéntrico) | Movilidad intervertebral dorsal y expansión diafragmática | ![Bhujangasana - Fotografía Real](assets/images/foto_real_bhujangasana.jpg) |
 | **Nivel 3 · Control Neuromuscular** | **Navasana** *(Equilibrio Isquiático)* | Recto abdominal, iliopsoas, cuádriceps, multífidos | Resistencia isométrica del core y equilibrio proprioceptivo | ![Navasana - Fotografía Real](assets/images/foto_real_navasana.jpg) |
 
-*(Nota sobre recursos gráficos: Este repositorio sigue una política estricta de rigor anatómico. Todas las imágenes en `assets/images/` deben corresponder exclusivamente a fotografía real de práctica clínica/deportiva o modelos anatómicos médicos, prohibiéndose vectores o ilustraciones caricaturescas).*
+*(Nota sobre recursos gráficos: Este repositorio sigue una política estricta de rigor anatómico. El repositorio prioriza fotografías reales con fuente y licencia documentadas. Cuando no existe una fotografía reutilizable adecuada, puede incluirse una ilustración original generada con IA, claramente identificada y documentada en CREDITS.md y manifest.json.).*
 
 ---
 
@@ -109,7 +109,7 @@ Dans la philosophie classique indienne (*Sanatana Dharma*), l’épanouissement 
 ```text
 soma-and-asana-study/
 ├── .github/workflows/pages.yml   # Despliegue automático en GitHub Pages
-├── assets/images/                # Fotografías reales anatómicas / clínicas
+├── assets/images/                # Fotografías e ilustraciones documentadas
 ├── tests/app.test.js             # Suite de pruebas nativas Node.js 22+
 ├── index.html                    # Aplicación web académica trilingüe (ES/EN/FR)
 ├── LICENSE                       # Licencia GNU AGPL-3.0-or-later
@@ -120,7 +120,7 @@ soma-and-asana-study/
 * **Movilidad pélvica y cadera:** `real_posture_01.jpg` y `real_posture_03.jpg` ilustran apertura coxofemoral y control pélvico sin cizallamiento lumbar.
 * **Estabilidad axial y core:** `real_posture_02.jpg`, `real_posture_04.jpg`, `real_posture_05.jpg` y `real_posture_06.jpg` documentan resistencia isométrica, extensión espinal y regulación respiratoria.
 ## Cita del Repositorio (DOI)
-* Sordo Martínez, P. (2026). *Soma & Asana Study* (v0.1.0). Zenodo. DOI: [10.5281/zenodo.24895400](https://doi.org/10.5281/zenodo.24895400)
+* Sordo Martínez, P. (2026). *Soma & Asana Study* (v0.2.0). Zenodo. DOI: [10.5281/zenodo.24895400](https://doi.org/10.5281/zenodo.24895400)
 
 ## Catálogo Ampliado: 52 Posturas de Yoga y 52 Posturas del Kama Sutra
-* Incluye 52 asanas principales de Yoga y 52 posturas somáticas/relacionales del Kama Sutra con selector ES/EN/FR y fotografía real en `assets/images/`.
+* Incluye 52 asanas principales de Yoga y 52 posturas somáticas/relacionales del Kama Sutra con selector ES/EN/FR y fotografías e ilustraciones documentadas en `assets/images/`.
