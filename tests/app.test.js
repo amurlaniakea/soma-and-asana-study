@@ -41,12 +41,12 @@ describe("soma-and-asana-study", () => {
     assert.doesNotMatch(html, /images\.unsplash\.com/);
     assert.match(html, /image:\s*"assets\/images\/real_posture_01\.jpg"/);
   });
-  it("incluye CITATION.cff y DOI de Zenodo 10.5281/zenodo.24895400", () => {
+  it("incluye CITATION.cff y DOI de Zenodo 10.5281/zenodo.25792772", () => {
     assert.ok(fs.existsSync("CITATION.cff"), "Falta CITATION.cff");
     const cff = fs.readFileSync("CITATION.cff", "utf8");
-    assert.match(cff, /10\.5281\/zenodo\.24895400/);
-    assert.match(readme, /10\.5281\/zenodo\.24895400/);
-    assert.match(html, /10\.5281\/zenodo\.24895400/);
+    assert.match(cff, /10\.5281\/zenodo\.25792772/);
+    assert.match(readme, /10\.5281\/zenodo\.25792772/);
+    assert.match(html, /10\.5281\/zenodo\.25792772/);
   });
   it("incluye 52 posturas de Yoga y 52 posturas del Kama Sutra en index.html", () => {
     assert.match(html, /YOGA_52\s*=\s*\[.*Hanumanasana/);

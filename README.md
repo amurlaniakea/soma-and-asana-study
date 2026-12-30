@@ -120,7 +120,7 @@ soma-and-asana-study/
 * **Movilidad pélvica y cadera:** `real_posture_01.jpg` y `real_posture_03.jpg` ilustran apertura coxofemoral y control pélvico sin cizallamiento lumbar.
 * **Estabilidad axial y core:** `real_posture_02.jpg`, `real_posture_04.jpg`, `real_posture_05.jpg` y `real_posture_06.jpg` documentan resistencia isométrica, extensión espinal y regulación respiratoria.
 ## Cita del Repositorio (DOI)
-* Sordo Martínez, P. (2026). *Soma & Asana Study* (v0.2.0). Zenodo. DOI de concepto: [10.5281/zenodo.24895399](https://doi.org/10.5281/zenodo.24895399).
+* Sordo Martínez, P. (2026). *Soma & Asana Study* (v0.2.0). Zenodo. DOI de versión: [10.5281/zenodo.25792772](https://doi.org/10.5281/zenodo.25792772). DOI de concepto: [10.5281/zenodo.24895399](https://doi.org/10.5281/zenodo.24895399).
 
 ## Catálogo Ampliado: 52 Posturas de Yoga y 52 Posturas del Kama Sutra
 * Incluye 52 asanas principales de Yoga y 52 posturas somáticas/relacionales del Kama Sutra con selector ES/EN/FR y fotografías e ilustraciones documentadas en `assets/images/`.
