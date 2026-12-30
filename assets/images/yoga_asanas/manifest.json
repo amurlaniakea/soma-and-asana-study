@@ -198,9 +198,15 @@
     "height": 2100
   },
   "Marichyasana I": {
-    "image": null,
-    "status": "pending",
-    "note": "No se localizó una fotografía específica con licencia verificada."
+    "image": "assets/images/yoga_asanas/asana_19.jpg",
+    "originalFile": "Marichyasana....jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Marichyasana....jpg",
+    "author": "Yogini Asha",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "matchType": "coincidencia exacta",
+    "width": 2024,
+    "height": 1159
   },
   "Ardha Matsyendrasana": {
     "image": "assets/images/yoga_asanas/asana_20.jpg",

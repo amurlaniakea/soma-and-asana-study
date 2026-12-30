@@ -26,7 +26,6 @@ No se reutiliza una imagen para dos asanas. Las posturas sin coincidencia verifi
 | Baddha Konasana | `assets/images/yoga_asanas/asana_16.jpg` | Josean Muñoz Salvatierra | CC BY-SA 4.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:Xuan_Lan_Yoga.jpg) · [licencia](https://creativecommons.org/licenses/by-sa/4.0) |
 | Upavistha Konasana | `assets/images/yoga_asanas/asana_17.jpg` | LYUbdevanshi77 | CC0 | [Archivo original](https://commons.wikimedia.org/wiki/File:Devanshi_Ugrasan.jpg) · [licencia](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | Janu Sirsasana | `assets/images/yoga_asanas/asana_18.jpg` | Andreas Pein / re:publica | CC BY-SA 2.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:Re-publica_23_-_Tag_3_(52957641038).jpg) · [licencia](https://creativecommons.org/licenses/by-sa/2.0) |
-| Marichyasana I | Pendiente | No se encontró una imagen única con licencia verificada |
 | Ardha Matsyendrasana | `assets/images/yoga_asanas/asana_20.jpg` | Satheesan.vn | CC BY-SA 3.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:Ardha_matsyendrasanam.JPG) · [licencia](https://creativecommons.org/licenses/by-sa/3.0) |
 | Navasana | `assets/images/yoga_asanas/asana_21.jpg` | Mr. Yoga | CC BY-SA 4.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:Mr-yoga-upward-western-stretch.jpg) · [licencia](https://creativecommons.org/licenses/by-sa/4.0) |
 | Balasana | `assets/images/yoga_asanas/asana_22.jpg` | LYU ykpatel | CC BY 4.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:Yagnesh_Vandanasan.jpg) · [licencia](https://creativecommons.org/licenses/by/4.0) |
@@ -62,3 +61,4 @@ No se reutiliza una imagen para dos asanas. Las posturas sin coincidencia verifi
 | Hanumanasana | `assets/images/yoga_asanas/asana_52.jpg` | lululemon athletica | CC BY 2.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:Hanumanasana_-_Monkey_Pose_-_Side_view.jpg) · [licencia](https://creativecommons.org/licenses/by/2.0) |
 
 Categoría de origen: https://commons.wikimedia.org/wiki/Category:Asanas_by_name
+| Marichyasana I | `assets/images/yoga_asanas/asana_19.jpg` | Yogini Asha | CC BY-SA 4.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:Marichyasana....jpg) · [licencia](https://creativecommons.org/licenses/by-sa/4.0) |
