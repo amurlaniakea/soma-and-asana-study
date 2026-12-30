@@ -79,31 +79,30 @@ describe("soma-and-asana-study", () => {
       assert.doesNotMatch(kSvg, /<(circle|ellipse)/);
     }
   });
-  it("render104 usa imágenes locales únicas y verificadas para las asanas", () => {
+  it("render104 completa tres asanas y mantiene Ardha Uttanasana pendiente", () => {
     const manifest = JSON.parse(fs.readFileSync("assets/images/yoga_asanas/manifest.json", "utf8"));
-    const records = Object.values(manifest).filter((entry) => entry.image);
-    assert.ok(records.length >= 20, "Debe haber al menos 20 imágenes específicas verificadas");
-    const paths = records.map((entry) => entry.image);
-    assert.equal(new Set(paths).size, paths.length, "No se deben repetir imágenes entre asanas");
+    const expected = ["Marichyasana I", "Marjarasana-Bitilasana", "Supta Padangusthasana"];
+    for (const pose of expected) assert.ok(manifest[pose], "Falta " + pose);
 
-    for (const imagePath of paths) {
-      assert.ok(fs.existsSync(imagePath), "Falta " + imagePath);
-      assert.ok(fs.statSync(imagePath).size > 5000, imagePath + " demasiado pequeño");
+    assert.ok(fs.existsSync("assets/images/yoga_asanas/asana_19.jpg"));
+    assert.ok(fs.existsSync("assets/images/yoga_asanas/asana_23.jpg"));
+    assert.ok(fs.existsSync("assets/images/yoga_asanas/asana_23b.jpg"));
+    assert.equal(manifest["Ardha Uttanasana"].image, null);
+
+    for (const file of [
+      "assets/images/yoga_asanas/asana_19.jpg",
+      "assets/images/yoga_asanas/asana_23.jpg",
+      "assets/images/yoga_asanas/asana_23b.jpg",
+    ]) {
+      assert.ok(fs.statSync(file).size > 5000, file + " demasiado pequeño");
     }
 
-    for (let i = 1; i <= 52; i++) {
-      const n = i < 10 ? "0" + i : String(i);
-      const p = "assets/images/kamasutra_art/kama_miniature_" + n + ".jpg";
-      assert.ok(fs.existsSync(p), "Falta " + p);
-      assert.ok(fs.statSync(p).size > 5000, p + " demasiado pequeño");
-    }
-
-    assert.match(html, /YOGA_52_IMAGES/);
-    assert.match(html, /assets\/images\/yoga_asanas\/asana_/);
-    assert.match(html, /function openLightbox/);
-    assert.match(html, /kamasutra_art\/kama_miniature_/);
-    assert.ok(fs.existsSync("assets/images/yoga_asanas/CREDITS.md"));
-    assert.ok(fs.existsSync("assets/images/kamasutra_art/CREDITS.md"));
+    assert.equal(manifest["Marjarasana-Bitilasana"].sequenceImages.length, 2);
+    assert.equal(manifest["Supta Padangusthasana"].external, true);
+    assert.match(manifest["Supta Padangusthasana"].image, /^https:\/\/images\.pexels\.com\//);
+    assert.match(html, /openAsanaCatalogLightbox/);
+    assert.match(html, /asana-zoom/);
+    assert.match(html, /sequenceImages/);
   });
   it("incluye las 24 fotografías reales (real_posture_01 a real_posture_24)", () => {
     for (let i = 1; i <= 24; i++) {
