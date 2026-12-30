@@ -323,9 +323,15 @@
     "height": 2811
   },
   "Ardha Uttanasana": {
-    "image": null,
-    "status": "pending",
-    "note": "No se localizó una fotografía específica con licencia verificada."
+    "image": "assets/images/yoga_asanas/asana_30.png",
+    "originalFile": "asana_30.png",
+    "source": "Ilustración original generada con ChatGPT, 30-12-2026",
+    "author": "OpenAI / ChatGPT Image Generation",
+    "license": "Salida generada con IA; sujeta a términos de OpenAI",
+    "licenseUrl": "https://openai.com/es-US/policies/eu-terms-of-use/",
+    "matchType": "ilustración original generada con IA",
+    "width": 1536,
+    "height": 1024
   },
   "Garudasana": {
     "image": "assets/images/yoga_asanas/asana_31.jpg",
