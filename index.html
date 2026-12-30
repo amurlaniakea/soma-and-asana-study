@@ -842,90 +842,506 @@
 </section>
 <script>
 const YOGA_52=["Tadasana","Adho Mukha Svanasana","Utthita Trikonasana","Virabhadrasana I","Virabhadrasana II","Utthita Parsvakonasana","Vrksasana","Paschimottanasana","Purvottanasana","Bhujangasana","Salabhasana","Dhanurasana","Setu Bandhasana","Urdhva Dhanurasana","Ushtrasana","Baddha Konasana","Upavistha Konasana","Janu Sirsasana","Marichyasana I","Ardha Matsyendrasana","Navasana","Balasana","Marjarasana-Bitilasana","Phalakasana","Chaturanga Dandasana","Urdhva Mukha Svanasana","Anjaneyasana","Prasarita Padottanasana","Uttanasana","Ardha Uttanasana","Garudasana","Natarajasana","Bakasana","Salamba Sarvangasana","Halasana","Matsyasana","Supta Baddha Konasana","Supta Padangusthasana","Malasana","Gomukhasana","Eka Pada Rajakapotasana","Parsva Bakasana","Sirshasana","Pincha Mayurasana","Krounchasana","Kurmasana","Parivrtta Trikonasana","Parivrtta Parsvakonasana","Supta Virasana","Savasana","Urdhva Prasarita Eka Padasana","Hanumanasana"];
+const YOGA_52_IMAGES = {
+  "Tadasana": {
+    "image": "assets/images/yoga_asanas/asana_01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mountain_Pose.jpg",
+    "author": "Satheesan.vn",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "alt": "Tadasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Adho Mukha Svanasana": {
+    "image": "assets/images/yoga_asanas/asana_02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Drew_Osborne_5.jpeg",
+    "author": "Drew Osborne",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Adho Mukha Svanasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Utthita Trikonasana": {
+    "image": "assets/images/yoga_asanas/asana_03.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Parswa_trikonasana1.JPG",
+    "author": "Satheesan.vn",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "alt": "Utthita Trikonasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Virabhadrasana I": {
+    "image": "assets/images/yoga_asanas/asana_04.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:USMC-100602-M-5728E-200.jpg",
+    "author": "Autor no indicado en la ficha",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+    "alt": "Virabhadrasana I — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Virabhadrasana II": {
+    "image": "assets/images/yoga_asanas/asana_05.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Virabhadrasana_II_-_Warrior_II_Pose.jpg",
+    "author": "lululemon athletica",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "alt": "Virabhadrasana II — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Utthita Parsvakonasana": {
+    "image": "assets/images/yoga_asanas/asana_06.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Yoga_Practice.jpg",
+    "author": "Mona Hassan Abo-Abda",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Utthita Parsvakonasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Vrksasana": {
+    "image": "assets/images/yoga_asanas/asana_07.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:In_sync_with_the_elements.jpg",
+    "author": "Sheena Aloner",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Vrksasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Paschimottanasana": {
+    "image": "assets/images/yoga_asanas/asana_08.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Jogapradipika_7_Pascimatanasana.jpg",
+    "author": "Jogapradipika manuscript illustrator, probably from the Punjab, India, 1830",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+    "alt": "Paschimottanasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Purvottanasana": {
+    "image": "assets/images/yoga_asanas/asana_09.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Yagnesh_Pravanasan.jpg",
+    "author": "LYU ykpatel",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "alt": "Purvottanasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Bhujangasana": {
+    "image": "assets/images/yoga_asanas/asana_10.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Yoga,_double_exposure_by_Victor_Tondee_1.jpg",
+    "author": "Victor Tondee",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "alt": "Bhujangasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Salabhasana": {
+    "image": "assets/images/yoga_asanas/asana_11.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Shalabhasana,_Heinz_Grill_1992.jpg",
+    "author": "Martin Sinzinger, Fotograf",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Salabhasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Dhanurasana": {
+    "image": "assets/images/yoga_asanas/asana_12.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Yoga_(159678605).jpeg",
+    "author": "Sumit Bose",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "alt": "Dhanurasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Setu Bandhasana": {
+    "image": "assets/images/yoga_asanas/asana_13.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Setubandhasan.jpg",
+    "author": "Rutvi Bhimani",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "alt": "Setu Bandhasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Urdhva Dhanurasana": {
+    "image": "assets/images/yoga_asanas/asana_14.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Paddle_Board_Yoga.JPG",
+    "author": "Elenajoy",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "alt": "Urdhva Dhanurasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Ushtrasana": {
+    "image": "assets/images/yoga_asanas/asana_15.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ustrasana_-_Yoga_Class_-_Chamrail_-_Howrah_2013-08-24_2089.JPG",
+    "author": "Biswarup Ganguly",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "alt": "Ushtrasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Baddha Konasana": {
+    "image": "assets/images/yoga_asanas/asana_16.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Xuan_Lan_Yoga.jpg",
+    "author": "Josean Muñoz Salvatierra",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Baddha Konasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Upavistha Konasana": {
+    "image": "assets/images/yoga_asanas/asana_17.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Devanshi_Ugrasan.jpg",
+    "author": "LYUbdevanshi77",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "alt": "Upavistha Konasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Janu Sirsasana": {
+    "image": "assets/images/yoga_asanas/asana_18.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Re-publica_23_-_Tag_3_(52957641038).jpg",
+    "author": "Andreas Pein / re:publica",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "alt": "Janu Sirsasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Marichyasana I": null,
+  "Ardha Matsyendrasana": {
+    "image": "assets/images/yoga_asanas/asana_20.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ardha_matsyendrasanam.JPG",
+    "author": "Satheesan.vn",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "alt": "Ardha Matsyendrasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Navasana": {
+    "image": "assets/images/yoga_asanas/asana_21.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mr-yoga-upward-western-stretch.jpg",
+    "author": "Mr. Yoga",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Navasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Balasana": {
+    "image": "assets/images/yoga_asanas/asana_22.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Yagnesh_Vandanasan.jpg",
+    "author": "LYU ykpatel",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "alt": "Balasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Marjarasana-Bitilasana": null,
+  "Phalakasana": {
+    "image": "assets/images/yoga_asanas/asana_24.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Forearm_Plank_Phalakasana_variant_(outdoor_class).jpg",
+    "author": "Andrea Coach G",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Phalakasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Chaturanga Dandasana": {
+    "image": "assets/images/yoga_asanas/asana_25.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Yoga_(9707605806).jpg",
+    "author": "Dave Rosenblum",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "alt": "Chaturanga Dandasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Urdhva Mukha Svanasana": {
+    "image": "assets/images/yoga_asanas/asana_26.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:A_posture_in_ashtanga_yoga_(30).jpg",
+    "author": "Barry Silver from Tokyo",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "alt": "Urdhva Mukha Svanasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Anjaneyasana": {
+    "image": "assets/images/yoga_asanas/asana_27.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Devanshi_Vikrantasan.jpg",
+    "author": "LYUbdevanshi77",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "alt": "Anjaneyasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Prasarita Padottanasana": {
+    "image": "assets/images/yoga_asanas/asana_28.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Good_compostion_(3403791118).jpg",
+    "author": "Barry Silver",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "alt": "Prasarita Padottanasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Uttanasana": {
+    "image": "assets/images/yoga_asanas/asana_29.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Maha_padahastasana.jpg",
+    "author": "Marcocarvalho",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "alt": "Uttanasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Ardha Uttanasana": null,
+  "Garudasana": {
+    "image": "assets/images/yoga_asanas/asana_31.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Garudasana_eagle_pose.jpg",
+    "author": "Drchirag patel",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "alt": "Garudasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Natarajasana": {
+    "image": "assets/images/yoga_asanas/asana_32.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Indian_dance_6_nataraja.jpg",
+    "author": "Medha.org",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Natarajasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Bakasana": {
+    "image": "assets/images/yoga_asanas/asana_33.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bakasana..jpg",
+    "author": "Yogini Asha",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Bakasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Salamba Sarvangasana": {
+    "image": "assets/images/yoga_asanas/asana_34.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Raja_sarvangasana.jpg",
+    "author": "Marcocarvalho",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "alt": "Salamba Sarvangasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Halasana": {
+    "image": "assets/images/yoga_asanas/asana_35.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Halasana,_Julija_Zora_Mazover_2022.jpg",
+    "author": "Robin Lambrecht Ich habe alle Bildrechte von Herrn Lambrecht erworben.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Halasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Matsyasana": {
+    "image": "assets/images/yoga_asanas/asana_36.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:I_AM_ALIVE.jpg",
+    "author": "Mona Hassan Abo-Abda",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Matsyasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Supta Baddha Konasana": {
+    "image": "assets/images/yoga_asanas/asana_37.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Supta_baddha_konasana_variation.jpg",
+    "author": "The original uploader was Trollderella at English Wikipedia ., cropped by Ludmiła Pilecka",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "alt": "Supta Baddha Konasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Supta Padangusthasana": null,
+  "Malasana": {
+    "image": "assets/images/yoga_asanas/asana_39.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mr-yoga-lion-pose-in-garland-pose.jpg",
+    "author": "Mr. Yoga",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Malasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Gomukhasana": {
+    "image": "assets/images/yoga_asanas/asana_40.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Raja_gomukhasana.jpg",
+    "author": "Marcocarvalho",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "alt": "Gomukhasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Eka Pada Rajakapotasana": {
+    "image": "assets/images/yoga_asanas/asana_41.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mayadevitantra.jpg",
+    "author": "Tantrika72",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Eka Pada Rajakapotasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Parsva Bakasana": {
+    "image": "assets/images/yoga_asanas/asana_42.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Antoinette_06.jpg",
+    "author": "Robert Bejil",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "alt": "Parsva Bakasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Sirshasana": {
+    "image": "assets/images/yoga_asanas/asana_43.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ekap%C4%81da%C5%9B%C4%ABr%E1%B9%A3%C4%81sana_Head_stand_one_foot.jpg",
+    "author": "Jfbongarçon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "alt": "Sirshasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Pincha Mayurasana": {
+    "image": "assets/images/yoga_asanas/asana_44.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ganesha_SBVedantaTemple2_20170911.jpg",
+    "author": "Niranjan Arminius",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Pincha Mayurasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Krounchasana": {
+    "image": "assets/images/yoga_asanas/asana_45.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Leon_(199558753).jpeg",
+    "author": "Elisa Frediani",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "alt": "Krounchasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Kurmasana": {
+    "image": "assets/images/yoga_asanas/asana_46.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Jogapradipika_81_Kurmasana.jpg",
+    "author": "Jogapradipika manuscript illustrator, probably from the Punjab, India, 1830",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+    "alt": "Kurmasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Parivrtta Trikonasana": {
+    "image": "assets/images/yoga_asanas/asana_47.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Parivrtta_Trikonasana,_Heinz_Grill_1992.jpg",
+    "author": "Martin Sinzinger, Fotograf",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Parivrtta Trikonasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Parivrtta Parsvakonasana": {
+    "image": "assets/images/yoga_asanas/asana_48.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:USS_George_H.W._Bush_(CVN_77)_140720-N-CS564-155_(14714631645).jpg",
+    "author": "U.S. Naval Forces Central Command/U.S. Fifth Fleet",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "alt": "Parivrtta Parsvakonasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Supta Virasana": {
+    "image": "assets/images/yoga_asanas/asana_49.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:A_style_of_supta_vajrasana.JPG",
+    "author": "Thamizhpparithi Maari",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "alt": "Supta Virasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Savasana": {
+    "image": "assets/images/yoga_asanas/asana_50.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:I_am_enjoing_the_journey.jpg",
+    "author": "Mona Hassan Abo-Abda",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Savasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Urdhva Prasarita Eka Padasana": {
+    "image": "assets/images/yoga_asanas/asana_51.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mr-yoga-one_legged_forward_bend_1.jpg",
+    "author": "Mr. Yoga",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Urdhva Prasarita Eka Padasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  },
+  "Hanumanasana": {
+    "image": "assets/images/yoga_asanas/asana_52.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hanumanasana_-_Monkey_Pose_-_Side_view.jpg",
+    "author": "lululemon athletica",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "alt": "Hanumanasana — fotografía de esta asana clasificada en Wikimedia Commons"
+  }
+};
+
 const KAMA_52=["Indukala (Luna Creciente)","Pidita (Presionada/Plegada)","Vestitaka (Entrelazada/Envuelta)","Samputa (Cofre/Contención)","Vyanita (Estiramiento Abierto)","Tirya-gata (Inclinación Lateral)","Avasthita (Estabilidad Pélvica)","Parivritta (Rotación Axial)","Utphuta (Elevación/Impulso)","Samata (Alineación Simétrica)","Ardha-pidita (Media Flexión)","Padma-vestita (Enlace en Loto)","Vriksha-sthana (Apoyo Erguido)","Bhujanga-krama (Arco Dorsal)","Setu-bandha (Puente Lumbo-Pélvico)","Kona-prasarana (Apertura Coxofemoral)","Sushupta-kona (Reclinación Pélvica)","Gomukha-samputa (Aducción Escapular)","Mala-sthana (Cuclillas Profundas)","Janu-samyoga (Flexión de Rodilla)","Urdhva-pada (Elevación Podálica)","Prasarita-anga (Extensión Articular)","Parshva-samputa (Cierre Lateral)","Vama-krama (Secuencia Izquierda)","Dakshina-krama (Secuencia Derecha)","Chakra-bandha (Rotación Circular)","Danda-sthana (Eje Recto)","Nava-dolana (Balanceo Isquiático)","Kapotanga (Apertura Torácica)","Matsya-prana (Expansión Costal)","Hala-namana (Flexión Inversa)","Sarvanga-sthiti (Soporte Integral)","Vajra-bandha (Anclaje Tibial)","Vira-sthana (Postura Heroica)","Supta-vira (Extensión Cuadricipital)","Krouncha-gati (Tracción Isquiotibial)","Kurma-angha (Recogida Axial)","Ustranga (Extensión Anterior)","Salabha-krama (Extensión Posterior)","Garuda-bandha (Cruze Articular)","Nata-bhanga (Inclinación Controlada)","Purna-samputa (Cierre Completo)","Mukta-bandha (Liberación Tónica)","Prana-samhita (Sincronía Respiratoria)","Apana-dhara (Control Descendente)","Sama-vritti (Ritmo Equilibrado)","Uddiyana-krama (Control Diafragmático)","Mula-sthiti (Base Perineal)","Sthira-pada (Apoyo Plantar)","Sukha-asana (Sedestación Estable)","Dhyana-mudra (Quietud Somática)","Shanti-samadhi (Integración Final)"];
 let mode104='all';
 function pad2(n){return n<10?'0'+n:String(n);}
 const POS104=["center 20%","center 35%","center 50%","center 65%","left 35%","right 35%"];
 function render104(m) {
   if (m) mode104 = m;
-  const grid = document.getElementById("grid104");
-  if (!grid) return;
+  const g = document.getElementById("grid104");
+  if (!g) return;
 
   const lang = document.documentElement.lang || "es";
-  const labels = {
+  const text = {
     es: {
-      yoga: "Yoga Asana",
-      kama: "Kama Sutra",
-      zoom: "Clic para ampliar",
-      yogaNote: "Fotografías de referencia de la práctica de Yoga. Algunas imágenes se reutilizan para completar las 52 fichas; no se presentan como una identificación exacta de cada asana.",
-      kamaNote: "Pinturas y miniaturas históricas del Kama Sutra. Son referencias iconográficas generales y no se atribuye a cada lámina una postura concreta sin confirmación documental."
+      y: "Yoga Asana", k: "Kama Sutra",
+      yNote: "Las imágenes de Yoga corresponden a archivos clasificados para cada asana. No se repiten fotografías. Cuando no existe una imagen verificable, la ficha lo indica.",
+      kNote: "Pinturas y miniaturas históricas del Kama Sutra. Son referencias iconográficas generales; no se atribuye a cada lámina una postura concreta sin confirmación documental.",
+      pending: "Imagen específica pendiente de verificación",
+      zoom: "Pulsa la imagen para ampliar",
+      credit: "Fotografía de referencia"
     },
     en: {
-      yoga: "Yoga Asana",
-      kama: "Kama Sutra",
-      zoom: "Click to enlarge",
-      yogaNote: "Reference photographs of Yoga practice. Some images are reused to complete the 52 entries; they are not presented as exact depictions of each asana.",
-      kamaNote: "Historical Kama Sutra paintings and miniatures. These are general iconographic references; no specific posture is assigned to a plate without documentary confirmation."
+      y: "Yoga Asana", k: "Kama Sutra",
+      yNote: "Yoga images are matched to files categorized for each asana. Photographs are not reused. Entries without a verifiable image are marked.",
+      kNote: "Historical Kama Sutra paintings and miniatures. These are general iconographic references; no specific posture is assigned without documentary confirmation.",
+      pending: "Specific image awaiting verification",
+      zoom: "Click image to enlarge",
+      credit: "Reference photograph"
     },
     fr: {
-      yoga: "Yoga Asana",
-      kama: "Kama Sutra",
-      zoom: "Cliquer pour agrandir",
-      yogaNote: "Photographies de référence de la pratique du Yoga. Certaines images sont réutilisées pour compléter les 52 fiches et ne représentent pas nécessairement chaque asana avec exactitude.",
-      kamaNote: "Peintures et miniatures historiques du Kama Sutra. Ce sont des références iconographiques générales; aucune posture précise n'est attribuée sans confirmation documentaire."
+      y: "Yoga Asana", k: "Kama Sutra",
+      yNote: "Les images de Yoga correspondent à des fichiers classés pour chaque asana. Les photographies ne sont pas réutilisées. Les fiches sans image vérifiable sont signalées.",
+      kNote: "Peintures et miniatures historiques du Kama Sutra. Ce sont des références iconographiques générales; aucune posture précise n'est attribuée sans confirmation documentaire.",
+      pending: "Image spécifique en attente de vérification",
+      zoom: "Cliquer sur l'image pour agrandir",
+      credit: "Photographie de référence"
     }
+  }[lang] || {
+    y: "Yoga Asana", k: "Kama Sutra",
+    yNote: "Las imágenes de Yoga corresponden a archivos clasificados para cada asana. No se repiten fotografías. Cuando no existe una imagen verificable, la ficha lo indica.",
+    kNote: "Pinturas y miniaturas históricas del Kama Sutra.",
+    pending: "Imagen específica pendiente de verificación",
+    zoom: "Pulsa la imagen para ampliar",
+    credit: "Fotografía de referencia"
   };
-  const text = labels[lang] || labels.es;
+
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[c]);
+
   const items = [];
 
   if (mode104 === "all" || mode104 === "yoga") {
     YOGA_52.forEach((name, i) => {
-      const photoNumber = ((i * 7) % 24) + 1;
-      const photoPath = "assets/images/real_posture_" + pad2(photoNumber) + ".jpg";
+      const entry = YOGA_52_IMAGES[name];
       items.push({
-        type: text.yoga,
+        type: text.y,
         idx: i + 1,
         title: name,
-        img: photoPath,
-        alt: "Fotografía de referencia de práctica de Yoga; asana catalogada: " + name,
-        description: text.yogaNote
+        image: entry ? entry.image : null,
+        alt: entry ? entry.alt : name,
+        detail: entry ? entry.author + " · " + entry.license : text.pending
       });
     });
   }
 
   if (mode104 === "all" || mode104 === "kama") {
     KAMA_52.forEach((name, i) => {
-      const imagePath = "assets/images/kamasutra_art/kama_miniature_" + pad2(i + 1) + ".jpg";
+      const num = String(i + 1).padStart(2, "0");
       items.push({
-        type: text.kama,
+        type: text.k,
         idx: i + 1,
         title: name,
-        img: imagePath,
-        alt: "Miniatura histórica del Kama Sutra; referencia iconográfica general para " + name,
-        description: text.kamaNote
+        image: "assets/images/kamasutra_art/kama_miniature_" + num + ".jpg",
+        alt: "Miniatura histórica del Kama Sutra",
+        detail: "Referencia visual histórica"
       });
     });
   }
 
-  const note = items.length
-    ? '<p class="section-desc" style="grid-column:1/-1;margin:0 0 0.5rem;">' +
-      (mode104 === "yoga" ? text.yogaNote :
-        mode104 === "kama" ? text.kamaNote :
-          text.yogaNote + " " + text.kamaNote) +
-      "</p>"
-    : "";
+  const intro = mode104 === "yoga"
+    ? text.yNote
+    : mode104 === "kama"
+      ? text.kNote
+      : text.yNote + " " + text.kNote;
 
-  grid.innerHTML = note + items.map(function (item) {
-    return '<article class="card" style="padding:0.75rem;overflow:hidden;">' +
-      '<img class="catalog-lightbox-image" src="' + item.img + '" alt="' + item.alt +
-      '" loading="lazy" decoding="async" role="button" tabindex="0" ' +
-      'aria-label="' + text.zoom + ': ' + item.title + '" ' +
-      'style="width:100%;height:210px;object-fit:contain;object-position:center;background:rgba(255,255,255,0.035);border-radius:6px;margin-bottom:0.5rem;cursor:zoom-in;"/>' +
-      '<div style="font-size:0.75rem;opacity:0.8;">#' + item.idx + " · " + item.type + "</div>" +
-      '<strong style="display:block;margin:0.2rem 0;">' + item.title + "</strong>" +
-      '<p style="font-size:0.82rem;opacity:0.85;margin:0.25rem 0;">' + text.zoom + "</p>" +
-      "</article>";
-  }).join("");
+  g.innerHTML =
+    '<p class="section-desc" style="grid-column:1/-1;margin:0 0 .5rem;">' +
+    esc(intro) + "</p>" +
+    items.map((item) => {
+      const media = item.image
+        ? '<img src="' + esc(item.image) + '" alt="' + esc(item.alt) +
+          '" loading="lazy" decoding="async" style="width:100%;height:220px;' +
+          'object-fit:contain;object-position:center;background:rgba(255,255,255,.035);' +
+          'border-radius:6px;margin-bottom:.5rem;cursor:zoom-in;" />'
+        : '<div style="width:100%;height:220px;display:flex;align-items:center;' +
+          'justify-content:center;text-align:center;padding:1rem;background:' +
+          'rgba(255,255,255,.035);border:1px dashed var(--border-subtle);' +
+          'border-radius:6px;margin-bottom:.5rem;color:var(--text-muted);' +
+          'font-size:.85rem;">' + esc(text.pending) + "</div>";
+
+      return '<article class="card" style="padding:.75rem;overflow:hidden;">' +
+        media +
+        '<div style="font-size:.75rem;opacity:.8;">#' + item.idx + " · " +
+        esc(item.type) + "</div>" +
+        '<strong style="display:block;margin:.2rem 0;">' +
+        esc(item.title) + "</strong>" +
+        '<p style="font-size:.82rem;opacity:.85;margin:.25rem 0;">' +
+        esc(item.detail) + "</p>" +
+        "</article>";
+    }).join("");
 }
 
 document.addEventListener("DOMContentLoaded", () => render104("all"));
