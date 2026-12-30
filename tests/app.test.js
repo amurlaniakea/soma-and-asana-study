@@ -79,11 +79,17 @@ describe("soma-and-asana-study", () => {
       assert.doesNotMatch(kSvg, /<(circle|ellipse)/);
     }
   });
-  it("render104 asigna un SVG individual a cada postura de Yoga y Kama Sutra", () => {
-    assert.match(html, /posture_yoga_'\+pad2\(i\+1\)\+'.svg'/);
-    assert.match(html, /posture_kama_'\+pad2\(i\+1\)\+'.svg'/);
-    assert.match(html, /object-fit:contain/);
-    assert.doesNotMatch(html, /%24\)\+1/);
+  it("render104 usa 52 miniaturas históricas locales para Kama Sutra y acredita sus fuentes", () => {
+    for (let i = 1; i <= 52; i++) {
+      const n = i < 10 ? "0" + i : String(i);
+      const p = "assets/images/kamasutra_art/kama_miniature_" + n + ".jpg";
+      assert.ok(fs.existsSync(p), "Falta " + p);
+      assert.ok(fs.statSync(p).size > 5000, p + " demasiado pequeño");
+    }
+    assert.match(html, /kamasutra_art\/kama_miniature_/);
+    assert.match(html, /commons\.wikimedia\.org\/wiki\/File:KamaSutra/);
+    assert.match(html, /referencias iconográficas históricas/);
+    assert.ok(fs.existsSync("assets/images/kamasutra_art/CREDITS.md"));
   });
   it("incluye las 24 fotografías reales (real_posture_01 a real_posture_24)", () => {
     for (let i = 1; i <= 24; i++) {
