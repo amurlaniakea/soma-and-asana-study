@@ -198,16 +198,9 @@
     "height": 2100
   },
   "Marichyasana I": {
-    "image": "assets/images/yoga_asanas/asana_19.jpg",
-    "originalFile": "File:Marichyasana....jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Marichyasana....jpg",
-    "author": "Yogini Asha",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "matchType": "coincidencia exacta documentada",
-    "width": null,
-    "height": null,
-    "detail": "Marichyasana I · fotografía de Yogini Asha (CC BY-SA 4.0)."
+    "image": null,
+    "status": "pending",
+    "note": "No se localizó una fotografía específica con licencia verificada."
   },
   "Ardha Matsyendrasana": {
     "image": "assets/images/yoga_asanas/asana_20.jpg",
@@ -244,29 +237,8 @@
   },
   "Marjarasana-Bitilasana": {
     "image": null,
-    "sequenceImages": [
-      {
-        "image": "assets/images/yoga_asanas/asana_23.jpg",
-        "caption": "Fase de gato · Bidalasana",
-        "source": "https://commons.wikimedia.org/wiki/File:Yoga_at_Your_Park_-_Bidalasana.jpg",
-        "author": "Mary O'Neill / National Park Service",
-        "license": "Dominio público (obra de empleada federal del NPS)",
-        "licenseUrl": "https://www.nps.gov/aboutus/copyright.htm"
-      },
-      {
-        "image": "assets/images/yoga_asanas/asana_23b.jpg",
-        "caption": "Fase de vaca · Bitilasana",
-        "source": "https://commons.wikimedia.org/wiki/File:Yoga_at_Your_Park_-_Bitilasana.jpg",
-        "author": "Mary O'Neill / National Park Service",
-        "license": "Dominio público (obra de empleada federal del NPS)",
-        "licenseUrl": "https://www.nps.gov/aboutus/copyright.htm"
-      }
-    ],
-    "source": "https://commons.wikimedia.org/wiki/File:Yoga_at_Your_Park_-_Bidalasana.jpg",
-    "author": "Mary O'Neill / National Park Service",
-    "license": "Dominio público (obras de empleada federal del NPS)",
-    "licenseUrl": "https://www.nps.gov/aboutus/copyright.htm",
-    "detail": "Secuencia dinámica de dos fases; ambas imágenes son necesarias para mostrar el movimiento."
+    "status": "pending",
+    "note": "No se localizó una fotografía específica con licencia verificada."
   },
   "Phalakasana": {
     "image": "assets/images/yoga_asanas/asana_24.jpg",
@@ -337,8 +309,7 @@
   "Ardha Uttanasana": {
     "image": null,
     "status": "pending",
-    "note": "Pendiente de una fotografía específica con licencia y correspondencia verificadas.",
-    "detail": "Ardha Uttanasana · media flexión de pie."
+    "note": "No se localizó una fotografía específica con licencia verificada."
   },
   "Garudasana": {
     "image": "assets/images/yoga_asanas/asana_31.jpg",
@@ -418,13 +389,9 @@
     "height": 1870
   },
   "Supta Padangusthasana": {
-    "image": "https://images.pexels.com/photos/6454024/pexels-photo-6454024.jpeg?cs=srgb&dl=pexels-marta-wave-6454024.jpg&fm=jpg",
-    "external": true,
-    "source": "https://www.pexels.com/photo/active-woman-practicing-utthita-supta-hasta-padangusthasana-posture-6454024/",
-    "author": "Marta Wave",
-    "license": "Pexels License (imagen alojada en Pexels; no redistribuida localmente)",
-    "licenseUrl": "https://www.pexels.com/license/",
-    "detail": "Variante extendida: Utthita Supta Hasta Padangusthasana. No es una afirmación de que la imagen represente exactamente la variante básica."
+    "image": null,
+    "status": "pending",
+    "note": "No se localizó una fotografía específica con licencia verificada."
   },
   "Malasana": {
     "image": "assets/images/yoga_asanas/asana_39.jpg",

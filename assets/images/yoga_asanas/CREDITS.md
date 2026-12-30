@@ -62,7 +62,3 @@ No se reutiliza una imagen para dos asanas. Las posturas sin coincidencia verifi
 | Hanumanasana | `assets/images/yoga_asanas/asana_52.jpg` | lululemon athletica | CC BY 2.0 | [Archivo original](https://commons.wikimedia.org/wiki/File:Hanumanasana_-_Monkey_Pose_-_Side_view.jpg) · [licencia](https://creativecommons.org/licenses/by/2.0) |
 
 Categoría de origen: https://commons.wikimedia.org/wiki/Category:Asanas_by_name
-| Marichyasana I | `asana_19.jpg` | Yogini Asha | CC BY-SA 4.0 | [Ficha original](https://commons.wikimedia.org/wiki/File:Marichyasana....jpg) · [licencia](https://creativecommons.org/licenses/by-sa/4.0/) |
-| Marjarasana-Bitilasana | `asana_23.jpg` | Mary O'Neill / National Park Service | Dominio público (obra de empleada federal del NPS) | [Ficha original](https://commons.wikimedia.org/wiki/File:Yoga_at_Your_Park_-_Bidalasana.jpg) · [licencia](https://www.nps.gov/aboutus/copyright.htm) |
-| Marjarasana-Bitilasana | `asana_23b.jpg` | Mary O'Neill / National Park Service | Dominio público (obra de empleada federal del NPS) | [Ficha original](https://commons.wikimedia.org/wiki/File:Yoga_at_Your_Park_-_Bitilasana.jpg) · [licencia](https://www.nps.gov/aboutus/copyright.htm) |
-| Ardha Uttanasana | `asana_30.jpg` | Akshay Gupta | CC0 | [Ficha original](https://pixahive.com/photo/ardha-uttanasana-half-standing-bend-pose/) · [licencia](https://creativecommons.org/publicdomain/zero/1.0/) |
